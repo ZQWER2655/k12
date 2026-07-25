@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K12 AI与编程知识库 - 小学低年级</title>
+<style>
+:root {
+  --bg: #f8f9fc;
+  --surface: #ffffff;
+  --surface2: #f0f2f8;
+  --border: #e0e3eb;
+  --text: #1a1a2e;
+  --text-dim: #5a6378;
+  --accent: #1a56db;
+  --accent2: #2d7d32;
+  --orange: #e65100;
+  --cyan: #00697a;
+  --purple: #6a1b9a;
+  --pink: #ad1457;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  line-height: 1.8;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px 60px;
+}
+.hero {
+  text-align: center;
+  padding: 60px 20px 40px;
+  background: linear-gradient(135deg, #e3f0ff, #f0e3ff);
+  border-radius: 16px;
+  margin: 20px 0;
+}
+.hero h1 {
+  font-size: 2rem;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+.hero .meta {
+  color: var(--text-dim);
+  font-size: 1rem;
+  margin: 4px 0;
+}
+.hero .badges {
+  margin-top: 16px;
+}
+.badge {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin: 0 4px;
+}
+.badge-blue { background: #e3f0ff; color: var(--accent); }
+.badge-green { background: #e8f5e9; color: var(--accent2); }
+.badge-orange { background: #fff3e0; color: var(--orange); }
+.section-desc {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin: 20px 0;
+  color: var(--text-dim);
+  font-size: 0.95rem;
+}
+h2.subject-title {
+  font-size: 1.5rem;
+  margin: 40px 0 20px;
+  padding: 12px 20px;
+  background: linear-gradient(135deg, var(--accent), var(--cyan));
+  color: white;
+  border-radius: 10px;
+}
+.kp-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px 28px;
+  margin: 20px 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  transition: box-shadow 0.2s;
+}
+.kp-card:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+.kp-title {
+  font-size: 1.25rem;
+  color: var(--accent2);
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--border);
+}
+.kp-content {
+  color: var(--text);
+  font-size: 0.95rem;
+  line-height: 1.9;
+}
+.kp-content p {
+  margin: 8px 0;
+}
+.kp-content pre {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  overflow-x: auto;
+  margin: 12px 0;
+}
+.kp-content code {
+  font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+  font-size: 0.85rem;
+  color: #c678dd;
+}
+.kp-content pre code {
+  color: #333;
+}
+.kp-section {
+  margin: 16px 0;
+  padding: 12px 16px;
+  border-radius: 8px;
+}
+.kp-key-points {
+  background: #fff8e1;
+  border-left: 4px solid var(--orange);
+}
+.kp-examples {
+  background: #e0f7fa;
+  border-left: 4px solid var(--cyan);
+}
+.kp-fun-fact {
+  background: #f3e5f5;
+  border-left: 4px solid var(--purple);
+}
+.kp-section-title {
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+}
+.kp-key-points .kp-section-title { color: var(--orange); }
+.kp-examples .kp-section-title { color: var(--cyan); }
+.kp-fun-fact .kp-section-title { color: var(--purple); }
+.kp-section ul {
+  list-style: none;
+  padding-left: 8px;
+}
+.kp-section li {
+  padding: 3px 0;
+  font-size: 0.9rem;
+}
+.kp-section li::before {
+  content: "• ";
+  font-weight: bold;
+}
+.kp-key-points li::before { color: var(--orange); }
+.kp-examples li::before { color: var(--cyan); }
+.toc {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin: 20px 0;
+}
+.toc h3 {
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+.toc ul {
+  list-style: none;
+  padding-left: 0;
+}
+.toc li {
+  padding: 4px 0;
+  font-size: 0.9rem;
+}
+.toc a {
+  color: var(--text-dim);
+  text-decoration: none;
+}
+.toc a:hover { color: var(--accent); }
+footer {
+  text-align: center;
+  padding: 30px 0;
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--border);
+  margin-top: 40px;
+}
+@media print {
+  .kp-card { break-inside: avoid; }
+  body { max-width: none; }
+}
+</style>
+</head>
+<body>
+
+
+<div class="hero">
+  <h1>K12 AI与编程知识库</h1>
+  <div class="meta">小学低年级（1-3年级）</div>
+  <div class="meta">适用年龄：6-9岁</div>
+  <div class="badges">
+    <span class="badge badge-blue">人工智能</span>
+    <span class="badge badge-green">编程</span>
+    <span class="badge badge-orange">小学低年级</span>
+  </div>
+</div>
+
+
+<div class="section-desc">本知识库面向小学1-3年级学生，以趣味性、生活化方式介绍人工智能与编程的基础概念。内容简单易懂，配有大量生活实例，帮助孩子建立对AI和编程的初步认知。</div>
+
+<div class="toc"><h3>目录</h3><ul>
+<li><strong>人工智能基础</strong><ul>
+<li><a href="#人工智能基础_1">1. 什么是人工智能（AI）</a></li>
+<li><a href="#人工智能基础_2">2. 身边的AI小伙伴</a></li>
+<li><a href="#人工智能基础_3">3. AI能帮我们做什么</a></li>
+<li><a href="#人工智能基础_4">4. 和AI安全做朋友</a></li>
+</ul></li>
+<li><strong>编程基础</strong><ul>
+<li><a href="#编程基础_1">1. 什么是计算机</a></li>
+<li><a href="#编程基础_2">2. 什么是程序和编程</a></li>
+<li><a href="#编程基础_3">3. 认识图形化编程——Scratch</a></li>
+<li><a href="#编程基础_4">4. 给计算机下指令</a></li>
+</ul></li>
+</ul></div>
+<h2 class="subject-title">人工智能基础</h2>
+<div class="kp-card" id="人工智能基础_1">
+<div class="kp-title">1. 什么是人工智能（AI）</div>
+<div class="kp-content">
+<p>人工智能，简称AI，就是让计算机变得像人一样聪明。就像你学会了认字、算数、说话一样，科学家们教计算机学会了很多本领。</p>
+<p>计算机虽然不会像人一样思考，但它可以学会做很多事情。比如，它能认识照片里是不是有你家的猫，能听懂你说话的意思，还能和你下棋呢！</p>
+<p>简单来说，人工智能就是"聪明的计算机"。它不是真的有人脑，而是科学家们用特殊的方法教计算机学会了很多技能，让计算机能帮人们做很多有趣和有用的事情。</p>
+<p>在我们的生活中，人工智能已经无处不在了。当你用语音问天气的时候，当你用平板看推荐的视频的时候，背后都有人工智能在帮忙。</p>
+</div>
+<div class="kp-section kp-key-points">
+<div class="kp-section-title">关键要点</div><ul>
+<li>AI是“聪明的计算机”</li>
+<li>AI能学会做很多事情</li>
+<li>AI在我们的生活中已经无处不在</li>
+</ul></div>
+<div class="kp-section kp-examples">
+<div class="kp-section-title">生活实例</div><ul>
+<li>语音助手（如Siri、小爱同学）</li>
+<li>人脸识别（刷脸开门）</li>
+<li>智能推荐（看视频时的推荐）</li>
+</ul></div>
+<div class="kp-section kp-fun-fact">
+<div class="kp-section-title">趣味知识</div>
+<p>你每天可能已经和AI打招呼好多次了，只是你不知道而已！</p>
+</div>
+</div>
+<div class="kp-card" id="人工智能基础_2">
+<div class="kp-title">2. 身边的AI小伙伴</div>
+<div class="kp-content">
+<p>人工智能就在我们身边，它就像一个看不见的小伙伴，时时刻刻在帮助我们。让我们来找找身边的AI吧！</p>
+<p>在家里，智能音箱可以听你说话，帮你放音乐、讲故事。这就是AI在"听"你说话，然后"想"出你要什么，最后"做"出来。</p>
+<p>在手机上，当你拍照的时候，手机会自动把照片变得更漂亮，还能认识照片里是你的朋友还是宠物。这是AI在"看"图片。</p>
+<p>在学校里，有些学习软件会根据你做得好的地方和需要加油的地方，给你推荐合适的练习。这是AI在"了解"你，然后帮助你学习。</p>
+<p>在超市里，有些机器可以自己扫描商品、收钱，不需要人帮忙。这也是AI在帮忙管理。</p>
+<p>你看，AI是不是到处都有？它就像空气一样，虽然看不见，但一直在我们身边帮助我们。</p>
+</div>
+<div class="kp-section kp-key-points">
+<div class="kp-section-title">关键要点</div><ul>
+<li>AI在家里（智能音箱）</li>
+<li>AI在手机上（拍照、识别）</li>
+<li>AI在学校（学习软件）</li>
+<li>AI在超市（自助结账）</li>
+</ul></div>
+<div class="kp-section kp-examples">
+<div class="kp-section-title">生活实例</div><ul>
+<li>小爱同学/天猫精灵</li>
+<li>手机人脸解锁</li>
+<li>学习APP的智能推荐</li>
+</ul></div>
+<div class="kp-section kp-fun-fact">
+<div class="kp-section-title">趣味知识</div>
+<p>有些医院里有AI机器人，可以帮医生看病，还能给小朋友送药呢！</p>
+</div>
+</div>
+<div class="kp-card" id="人工智能基础_3">
+<div class="kp-title">3. AI能帮我们做什么</div>
+<div class="kp-content">
+<p>AI能做的事情可多啦！让我们来看看AI都有哪些本领。</p>
+<p>第一，AI会"看"。它能看懂图片和视频。比如，你爸爸妈妈的手机能用人脸解锁，就是AI记住了他们的脸，看到就能认出来。</p>
+<p>第二，AI会"听"和"说"。它能听懂你说话，还能用声音回答你。当你问智能音箱"今天天气怎么样"，它就会告诉你答案。</p>
+<p>第三，AI会"想"。它可以帮我们做决定。比如导航软件会告诉你走哪条路最快，因为它在帮你想最好的路线。</p>
+<p>第四，AI会"学"。它越用越聪明。就像你做练习越多，成绩越好一样，AI也是通过不断练习来变得更厉害的。</p>
+<p>第五，AI会"创造"。有些AI会画画、写故事、甚至作曲！当然，AI的创作还需要人的指导和帮助。</p>
+<p>不过要记住，AI虽然很厉害，但它不是万能的。有些事情还是需要人来做的，比如关心别人、表达感情、做重要的决定。AI是我们的小帮手，但不能代替人。</p>
+</div>
+<div class="kp-section kp-key-points">
+<div class="kp-section-title">关键要点</div><ul>
+<li>AI会“看”（图像识别）</li>
+<li>AI会“听”和“说”（语音处理）</li>
+<li>AI会“想”（决策推荐）</li>
+<li>AI会“学”（机器学习）</li>
+<li>AI会“创造”（AI创作）</li>
+</ul></div>
+<div class="kp-section kp-examples">
+<div class="kp-section-title">生活实例</div><ul>
+<li>手机人脸解锁</li>
+<li>语音助手回答问题</li>
+<li>导航推荐路线</li>
+<li>AI画图</li>
+</ul></div>
+<div class="kp-section kp-fun-fact">
+<div class="kp-section-title">趣味知识</div>
+<p>有一个叫AlphaGo的AI，它打败了世界上最厉害的围棋选手！围棋可是被认为是最复杂的棋类游戏之一哦。</p>
+</div>
+</div>
+<div class="kp-card" id="人工智能基础_4">
+<div class="kp-title">4. 和AI安全做朋友</div>
+<div class="kp-content">
+<p>AI是我们的好帮手，但我们在使用AI的时候，也要注意安全。就像过马路要看红绿灯一样，用AI也有一些规则要遵守。</p>
+<p>规则一：保护隐私。不要把自己的名字、家庭住址、电话号码告诉AI或在网上随便填写。这些是你的私人信息，要好好保护。</p>
+<p>规则二：要分辨真假。有时候AI会生成假的照片或视频，看起来像真的一样。如果看到奇怪的消息，要问问爸爸妈妈是不是真的。</p>
+<p>规则三：不要完全依赖AI。AI会犯错，它的回答不一定都是对的。做作业的时候，不能直接让AI帮你做，要自己动脑筋。</p>
+<p>规则四：友善使用。不要用AI去做不好的事情，比如欺负别人、说谎骗人。要用AI做有益的事情。</p>
+<p>规则五：控制时间。用手机或平板上的AI功能时，要注意保护眼睛，不能看太久。每次看屏幕不要超过30分钟，然后要休息一下眼睛。</p>
+<p>记住，AI是工具，不是万能的。做一个聪明的AI小用户，让AI成为你学习和成长的好帮手！</p>
+</div>
+<div class="kp-section kp-key-points">
+<div class="kp-section-title">关键要点</div><ul>
+<li>保护个人隐私</li>
+<li>分辨AI生成内容的真假</li>
+<li>不完全依赖AI</li>
+<li>友善使用AI</li>
+<li>控制使用时间</li>
+</ul></div>
+<div class="kp-section kp-examples">
+<div class="kp-section-title">生活实例</div><ul>
+<li>不在网上填写真实姓名和地址</li>
+<li>问爸爸妈妈可疑信息是否真实</li>
+<li>自己动脑做作业</li>
+</ul></div>
+<div class="kp-section kp-fun-fact">
+<div class="kp-section-title">趣味知识</div>
+<p>科学家们正在研究怎么让AI变得更安全、更诚实，这样我们用起来就更放心啦！</p>
+</div>
+</div>
+<h2 class="subject-title">编程基础</h2>
+<div class="kp-card" id="编程基础_1">
+<div class="kp-title">1. 什么是计算机</div>
+<div class="kp-content">
+<p>计算机是一种非常厉害的机器，它能帮我们做很多事情。你平时用的手机、平板电脑，学校里的电脑，都是计算机。</p>
+<p>计算机有几个重要的部分：</p>
+<p>1. 屏幕——就像计算机的"脸"，我们通过屏幕看到计算机给我们展示的东西。</p>
+<p>2. 键盘和鼠标——就像我们的手，我们用它们来告诉计算机要做什么。</p>
+<p>3. 处理器——就像计算机的"大脑"，它负责思考和计算。处理器越快，计算机做事就越快。</p>
+<p>4. 存储器——就像计算机的"记忆"，它能记住很多东西。你存在平板上的照片、视频，都放在存储器里。</p>
+<p>计算机最厉害的地方是它做事特别快！一秒钟可以计算几亿次，比人快好多好多。但是，计算机不会自己思考，它需要人告诉它做什么。这就是"程序"的作用。</p>
+<p>如果我们把计算机比作一个很听话但不太聪明的小伙伴，那么"程序"就是我们告诉这个小伙伴要做什么的"指令"。学会编程，就是学会怎么给计算机下达指令，让它帮我们做事！</p>
+</div>
+<div class="kp-section kp-key-points">
+<div class="kp-section-title">关键要点</div><ul>
+<li>计算机是能帮我们做事的机器</li>
+<li>计算机有屏幕、键盘鼠标、处理器、存储器</li>
+<li>计算机做事特别快但需要人给指令</li>
+</ul></div>
+<div class="kp-section kp-examples">
+<div class="kp-section-title">生活实例</div><ul>
+<li>手机是小型计算机</li>
+<li>平板电脑</li>
+<li>学校机房的电脑</li>
+</ul></div>
+<div class="kp-section kp-fun-fact">
+<div class="kp-section-title">趣味知识</div>
+<p>世界上第一台计算机有一个房间那么大，重达30吨！现在的手机比它小几百万倍，却快几千倍！</p>
+</div>
+</div>
+<div class="kp-card" id="编程基础_2">
+<div class="kp-title">2. 什么是程序和编程</div>
+<div class="kp-content">
+<p>你有没有玩过积木？把一块块积木按顺序拼起来，就能搭出一座城堡。编程也是类似的，我们把一条条"指令"按顺序组合起来，就能让计算机做很多事情。</p>
+<p>程序就是一组告诉计算机要做什么的指令。就像菜谱告诉厨师做菜的步骤一样，程序告诉计算机做事的步骤。</p>
+<p>比如，你想让计算机画一个正方形，你需要给它这样的指令：</p>
+<p>1. 画一条线，向右走</p>
+<p>2. 转弯</p>
+<p>3. 画一条线，向下走</p>
+<p>4. 转弯</p>
+<p>5. 画一条线，向左走</p>
+<p>6. 转弯</p>
+<p>7. 画一条线，向上走</p>
+<p>看，这就是一个简单的程序！每一步都是一个指令，按顺序执行就能画出正方形。</p>
+<p>编程就是写程序的过程。学会编程，你就能让计算机帮你做很多有趣的事情：画画、做游戏、算数学题、甚至做动画！</p>
+<p>编程有很多种"语言"，就像我们说中文、说英文一样，计算机也有自己的语言。对于小朋友来说，有一种特别友好的编程方式叫"图形化编程"（比如Scratch），它用彩色的积木块来编程，特别有趣！</p>
+</div>
+<div class="kp-section kp-key-points">
+<div class="kp-section-title">关键要点</div><ul>
+<li>程序是告诉计算机做什么的指令</li>
+<li>编程是写程序的过程</li>
+<li>编程就像搭积木，把指令按顺序拼起来</li>
+</ul></div>
+<div class="kp-section kp-examples">
+<div class="kp-section-title">生活实例</div><ul>
+<li>画正方形的指令序列</li>
+<li>做游戏的指令</li>
+<li>算数学题的指令</li>
+</ul></div>
+<div class="kp-section kp-fun-fact">
+<div class="kp-section-title">趣味知识</div>
+<p>世界上第一个程序员是一位女士，她叫阿达·洛芙莱斯，生活在200多年前！</p>
+</div>
+</div>
+<div class="kp-card" id="编程基础_3">
+<div class="kp-title">3. 认识图形化编程——Scratch</div>
+<div class="kp-content">
+<p>Scratch是一种特别适合小朋友学习的编程工具。它不需要打字，而是用彩色的积木块来编程，就像搭积木一样简单有趣！</p>
+<p>在Scratch里，有一个小猫角色，你可以用积木块指挥它做各种事情。</p>
+<p>Scratch的积木块有很多种类，用不同颜色区分：</p>
+<p>蓝色积木——"运动"类：让角色移动、转身、跳跃。</p>
+<p>紫色积木——"外观"类：让角色说话、换造型、变色。</p>
+<p>金色积木——"事件"类：当点击绿旗时开始、当按下某个键时执行。</p>
+<p>橙色积木——"控制"类：等待、重复执行、如果...就...。</p>
+<p>绿色积木——"运算"类：加减乘除、比较大小。</p>
+<p>粉色积木——"声音"类：播放声音、弹奏音符。</p>
+<p>用Scratch编程很简单：把需要的积木块拖出来，像拼图一样拼在一起，然后点击绿旗运行，就能看到角色按照你的指令行动了！</p>
+<p>比如，你可以拼出这样的程序：</p>
+<p>当点击绿旗 → 小猫说"你好！" → 等待1秒 → 小猫向前走10步 → 播放"喵"的声音</p>
+<p>看，你刚刚就写出了你的第一个程序！Scratch让编程变得像玩游戏一样有趣。</p>
+</div>
+<div class="kp-section kp-key-points">
+<div class="kp-section-title">关键要点</div><ul>
+<li>Scratch用彩色积木块编程</li>
+<li>不同颜色的积木有不同的功能</li>
+<li>编程就像搭积木一样简单</li>
+</ul></div>
+<div class="kp-section kp-examples">
+<div class="kp-section-title">生活实例</div><ul>
+<li>让小猫移动和说话</li>
+<li>播放声音</li>
+<li>改变角色颜色</li>
+</ul></div>
+<div class="kp-section kp-fun-fact">
+<div class="kp-section-title">趣味知识</div>
+<p>Scratch是由麻省理工学院（MIT）专门为小朋友设计的，全世界有超过1亿小朋友在用它学编程！</p>
+</div>
+</div>
+<div class="kp-card" id="编程基础_4">
+<div class="kp-title">4. 给计算机下指令</div>
+<div class="kp-content">
+<p>计算机是一个非常听话的小伙伴，但它有一个特点：它只会严格按照你说的做！如果你说的指令不清楚，它就会做错。所以，学会清楚地给计算机下指令非常重要。</p>
+<p>我们来玩一个游戏：假设你是一个"机器人"，你的朋友要指挥你从教室门口走到自己的座位。你的朋友需要这样说：</p>
+<p>1. 向前走3步</p>
+<p>2. 向右转</p>
+<p>3. 向前走5步</p>
+<p>4. 向左转</p>
+<p>5. 向前走2步</p>
+<p>6. 坐下</p>
+<p>看，每一步都必须很具体：走几步、向哪个方向转，都要说清楚。如果你朋友只说"走过去"，你这个"机器人"就不知道该怎么走了！</p>
+<p>这就是编程的核心思想：把一个大任务，分解成一个个小的、具体的步骤。这种思考方式叫做"计算思维"。</p>
+<p>好的指令有几个特点：</p>
+<p>1. 具体明确——不说"走一点"，要说"走3步"</p>
+<p>2. 按顺序排列——先做什么，后做什么，要有条理</p>
+<p>3. 不遗漏步骤——不能跳过重要的步骤</p>
+<p>4. 能被理解——用计算机能懂的方式表达</p>
+<p>学会给计算机下指令，你就迈出了编程的第一步！以后你会学到更多有趣的编程知识，做出自己的游戏和动画！</p>
+</div>
+<div class="kp-section kp-key-points">
+<div class="kp-section-title">关键要点</div><ul>
+<li>计算机只按指令做事，指令要清楚</li>
+<li>把大任务分解成小步骤叫“计算思维”</li>
+<li>好的指令要具体、有序、完整</li>
+</ul></div>
+<div class="kp-section kp-examples">
+<div class="kp-section-title">生活实例</div><ul>
+<li>指挥“机器人”走路的游戏</li>
+<li>画图形的步骤</li>
+<li>做三明治的步骤</li>
+</ul></div>
+<div class="kp-section kp-fun-fact">
+<div class="kp-section-title">趣味知识</div>
+<p>计算机科学家把“分解问题”的能力看作最重要的编程技能之一，比打字速度重要得多！</p>
+</div>
+</div>
+
+<footer>
+  <p>K12 AI与编程知识库 | 小学低年级 | 人工智能与编程学习</p>
+  <p>知识点共8个 | 学科2个</p>
+</footer>
+</body>
+</html>

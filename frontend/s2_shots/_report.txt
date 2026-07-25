@@ -1,0 +1,127 @@
+LOGIN: 200 token_ok
+
+/home => OK bodyLen=478 ERR:CONSOLE: Warning: Function components cannot be given refs. Attempts to access this ref will fail. Did you mean to use React.forwardRef()?%s%s 
+
+Check the render method of `PopChild`. 
+    at TaskRow (http://localhost:5173/@fs/D:/Desktop/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%A4%A7%E8%B5%9B%EF%BC%88k12%EF%BC%89/k12-classmate-source/k12-classmate/frontend/src/pages/HomeHub.tsx:730:20)
+    at PopChildMeasure (http://localhost:5173/node_modules/.vite/deps/framer-motion.js?v=9fb5b311:62:23)
+    at PopChild (http://localhost:5173/node_modules/.vite/deps/framer-motion.js?v=9fb5b311:83:21)
+    at PresenceChild (http://localhost:5173/node_modules/.vite/deps/framer-motion.js?v=9fb5b311:121:24)
+    at AnimatePresence (http://localhost:5173/node_modules/.vite/deps/framer-motion.js?v=9fb5b311:210:26)
+    at div
+    at div
+    at div
+    at MotionComponent (http://localhost:5173/node_modules/.vite/deps/framer-motion.js?v=9fb5b311:945:40)
+    at Card (http://localhost:5173/@fs/D:/Desktop/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%A4%A7%E8%B5%9B%EF%BC%88k12%EF%BC%89/k12-classmate-source/k12-classmate/frontend/src/components/Card.tsx:20:3)
+    at SectionCard (http://localhost:5173/@fs/D:/Desktop/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%A4%A7%E8%B5%9B%EF%BC%88k12%EF%BC%89/k12-classmate-source/k12-classmate/frontend/src/components/SectionCard.tsx:22:3)
+    at div
+    at div
+    at MotionComponent (http://localhost:5173/node_modules/.vite/deps/framer-motion.js?v=9fb5b311:945:40)
+    at PageContainer (http://localhost:5173/@fs/D:/Desktop/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%A4%A7%E8%B5%9B%EF%BC%88k12%EF%BC%89/k12-classmate-source/k12-classmate/frontend/src/components/PageContainer.tsx:20:3)
+    at HomeHub (http://localhost:5173/@fs/D:/Desktop/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%A4%A7%E8%B5%9B%EF%BC%88k12%EF%BC%89/k12-classmate-source/k12-classmate/frontend/src/pages/HomeHub.tsx:89:20)
+    at RenderedRoute (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=ef351b68:4122:5)
+    at Outlet (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=ef351b68:4528:26)
+    at main
+    at div
+    at MotionComponent (http://localhost:5173/node_modules/.vite/deps/framer-motion.js?v=9fb5b311:945:40)
+    at Layout (http://localhost:5173/@fs/D:/Desktop/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%A4%A7%E8%B5%9B%EF%BC%88k12%EF%BC%89/k12-classmate-source/k12-classmate/frontend/src/components/Layout.tsx:34:20)
+    at ProtectedRoute (http://localhost:5173/@fs/D:/Desktop/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%A4%A7%E8%B5%9B%EF%BC%88k12%EF%BC%89/k12-classmate-source/k12-classmate/frontend/src/App.tsx:78:27)
+    at RenderedRoute (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=ef351b68:4122:5)
+    at Routes (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=ef351b68:4592:5)
+    at Suspense
+    at LiveRegionProvider (http://localhost:5173/@fs/D:/Desktop/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%A4%A7%E8%B5%9B%EF%BC%88k12%EF%BC%89/k12-classmate-source/k12-classmate/frontend/src/components/LiveRegion.tsx:20:38)
+    at ToastProvider (http://localhost:5173/@fs/D:/Desktop/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%A4%A7%E8%B5%9B%EF%BC%88k12%EF%BC%89/k12-classmate-source/k12-classmate/frontend/src/components/Toast.tsx:80:33)
+    at App
+    at AuthProvider (http://localhost:5173/@fs/D:/Desktop/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%A4%A7%E8%B5%9B%EF%BC%88k12%EF%BC%89/k12-classmate-source/k12-classmate/frontend/src/context/AuthContext.tsx:31:32)
+    at Router (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=ef351b68:4535:15)
+    at BrowserRouter (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=ef351b68:5273:5)
+/learn => OK bodyLen=294
+/community => OK bodyLen=851
+/space => OK bodyLen=263
+/dashboard => OK bodyLen=350
+/chat => OK bodyLen=115
+/coding => OK bodyLen=635
+/quiz => OK bodyLen=232
+/animation => OK bodyLen=327
+/storybook => OK bodyLen=183
+/learning-path => OK bodyLen=199
+/progress => OK bodyLen=378
+/space/error-book => OK bodyLen=133
+/lessons => OK bodyLen=410
+/records => OK bodyLen=57
+/settings => OK bodyLen=139
+/space/plan => OK bodyLen=258
+
+=== ALL PAGE ERRORS (2) ===
+CONSOLE: Warning: Function components cannot be given refs. Attempts to access this ref will fail. Did you mean to use React.forwardRef()?%s%s 
+
+Check the render method of `PopChild`. 
+    at TaskRow (http://localhost:5173/@fs/D:/Desktop/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%A4%A7%E8%B5%9B%EF%BC%88k12%EF%BC%89/k12-classmate-source/k12-classmate/frontend/src/pages/HomeHub.tsx:730:20)
+    at PopChildMeasure (http://localhost:5173/node_modules/.vite/deps/framer-motion.js?v=9fb5b311:62:23)
+    at PopChild (http://localhost:5173/node_modules/.vite/deps/framer-motion.js?v=9fb5b311:83:21)
+    at PresenceChild (http://localhost:5173/node_modules/.vite/deps/framer-motion.js?v=9fb5b311:121:24)
+    at AnimatePresence (http://localhost:5173/node_modules/.vite/deps/framer-motion.js?v=9fb5b311:210:26)
+    at div
+    at div
+    at div
+    at MotionComponent (http://localhost:5173/node_modules/.vite/deps/framer-motion.js?v=9fb5b311:945:40)
+    at Card (http://localhost:5173/@fs/D:/Desktop/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%A4%A7%E8%B5%9B%EF%BC%88k12%EF%BC%89/k12-classmate-source/k12-classmate/frontend/src/components/Card.tsx:20:3)
+    at SectionCard (http://localhost:5173/@fs/D:/Desktop/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%A4%A7%E8%B5%9B%EF%BC%88k12%EF%BC%89/k12-classmate-source/k12-classmate/frontend/src/components/SectionCard.tsx:22:3)
+    at div
+    at div
+    at MotionComponent (http://localhost:5173/node_modules/.vite/deps/framer-motion.js?v=9fb5b311:945:40)
+    at PageContainer (http://localhost:5173/@fs/D:/Desktop/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%A4%A7%E8%B5%9B%EF%BC%88k12%EF%BC%89/k12-classmate-source/k12-classmate/frontend/src/components/PageContainer.tsx:20:3)
+    at HomeHub (http://localhost:5173/@fs/D:/Desktop/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%A4%A7%E8%B5%9B%EF%BC%88k12%EF%BC%89/k12-classmate-source/k12-classmate/frontend/src/pages/HomeHub.tsx:89:20)
+    at RenderedRoute (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=ef351b68:4122:5)
+    at Outlet (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=ef351b68:4528:26)
+    at main
+    at div
+    at MotionComponent (http://localhost:5173/node_modules/.vite/deps/framer-motion.js?v=9fb5b311:945:40)
+    at Layout (http://localhost:5173/@fs/D:/Desktop/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%A4%A7%E8%B5%9B%EF%BC%88k12%EF%BC%89/k12-classmate-source/k12-classmate/frontend/src/components/Layout.tsx:34:20)
+    at ProtectedRoute (http://localhost:5173/@fs/D:/Desktop/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%A4%A7%E8%B5%9B%EF%BC%88k12%EF%BC%89/k12-classmate-source/k12-classmate/frontend/src/App.tsx:78:27)
+    at RenderedRoute (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=ef351b68:4122:5)
+    at Routes (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=ef351b68:4592:5)
+    at Suspense
+    at LiveRegionProvider (http://localhost:5173/@fs/D:/Desktop/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%A4%A7%E8%B5%9B%EF%BC%88k12%EF%BC%89/k12-classmate-source/k12-classmate/frontend/src/components/LiveRegion.tsx:20:38)
+    at ToastProvider (http://localhost:5173/@fs/D:/Desktop/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%A4%A7%E8%B5%9B%EF%BC%88k12%EF%BC%89/k12-classmate-source/k12-classmate/frontend/src/components/Toast.tsx:80:33)
+    at App
+    at AuthProvider (http://localhost:5173/@fs/D:/Desktop/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%A4%A7%E8%B5%9B%EF%BC%88k12%EF%BC%89/k12-classmate-source/k12-classmate/frontend/src/context/AuthContext.tsx:31:32)
+    at Router (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=ef351b68:4535:15)
+    at BrowserRouter (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=ef351b68:5273:5)
+CONSOLE: Warning: Function components cannot be given refs. Attempts to access this ref will fail. Did you mean to use React.forwardRef()?%s%s 
+
+Check the render method of `PopChild`. 
+    at TaskRow (http://localhost:5173/@fs/D:/Desktop/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%A4%A7%E8%B5%9B%EF%BC%88k12%EF%BC%89/k12-classmate-source/k12-classmate/frontend/src/pages/HomeHub.tsx:730:20)
+    at PopChildMeasure (http://localhost:5173/node_modules/.vite/deps/framer-motion.js?v=9fb5b311:62:23)
+    at PopChild (http://localhost:5173/node_modules/.vite/deps/framer-motion.js?v=9fb5b311:83:21)
+    at PresenceChild (http://localhost:5173/node_modules/.vite/deps/framer-motion.js?v=9fb5b311:121:24)
+    at AnimatePresence (http://localhost:5173/node_modules/.vite/deps/framer-motion.js?v=9fb5b311:210:26)
+    at div
+    at div
+    at div
+    at MotionComponent (http://localhost:5173/node_modules/.vite/deps/framer-motion.js?v=9fb5b311:945:40)
+    at Card (http://localhost:5173/@fs/D:/Desktop/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%A4%A7%E8%B5%9B%EF%BC%88k12%EF%BC%89/k12-classmate-source/k12-classmate/frontend/src/components/Card.tsx:20:3)
+    at SectionCard (http://localhost:5173/@fs/D:/Desktop/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%A4%A7%E8%B5%9B%EF%BC%88k12%EF%BC%89/k12-classmate-source/k12-classmate/frontend/src/components/SectionCard.tsx:22:3)
+    at div
+    at div
+    at MotionComponent (http://localhost:5173/node_modules/.vite/deps/framer-motion.js?v=9fb5b311:945:40)
+    at PageContainer (http://localhost:5173/@fs/D:/Desktop/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%A4%A7%E8%B5%9B%EF%BC%88k12%EF%BC%89/k12-classmate-source/k12-classmate/frontend/src/components/PageContainer.tsx:20:3)
+    at HomeHub (http://localhost:5173/@fs/D:/Desktop/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%A4%A7%E8%B5%9B%EF%BC%88k12%EF%BC%89/k12-classmate-source/k12-classmate/frontend/src/pages/HomeHub.tsx:89:20)
+    at RenderedRoute (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=ef351b68:4122:5)
+    at Outlet (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=ef351b68:4528:26)
+    at main
+    at div
+    at MotionComponent (http://localhost:5173/node_modules/.vite/deps/framer-motion.js?v=9fb5b311:945:40)
+    at Layout (http://localhost:5173/@fs/D:/Desktop/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%A4%A7%E8%B5%9B%EF%BC%88k12%EF%BC%89/k12-classmate-source/k12-classmate/frontend/src/components/Layout.tsx:34:20)
+    at ProtectedRoute (http://localhost:5173/@fs/D:/Desktop/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%A4%A7%E8%B5%9B%EF%BC%88k12%EF%BC%89/k12-classmate-source/k12-classmate/frontend/src/App.tsx:78:27)
+    at RenderedRoute (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=ef351b68:4122:5)
+    at Routes (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=ef351b68:4592:5)
+    at Suspense
+    at LiveRegionProvider (http://localhost:5173/@fs/D:/Desktop/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%A4%A7%E8%B5%9B%EF%BC%88k12%EF%BC%89/k12-classmate-source/k12-classmate/frontend/src/components/LiveRegion.tsx:20:38)
+    at ToastProvider (http://localhost:5173/@fs/D:/Desktop/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%A4%A7%E8%B5%9B%EF%BC%88k12%EF%BC%89/k12-classmate-source/k12-classmate/frontend/src/components/Toast.tsx:80:33)
+    at App
+    at AuthProvider (http://localhost:5173/@fs/D:/Desktop/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%A4%A7%E8%B5%9B%EF%BC%88k12%EF%BC%89/k12-classmate-source/k12-classmate/frontend/src/context/AuthContext.tsx:31:32)
+    at Router (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=ef351b68:4535:15)
+    at BrowserRouter (http://localhost:5173/node_modules/.vite/deps/react-router-dom.js?v=ef351b68:5273:5)
+
+=== ALL FAILED REQ (0) ===

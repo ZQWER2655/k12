@@ -1,0 +1,42 @@
+# 数据库&向量库
+*.db
+chroma_db/
+
+# 后端 Python
+**/__pycache__/
+**/*.pyc
+backend/.env
+backend/.env.local
+backend/venv/
+backend/data/tmp/
+
+# 前端 Node
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+frontend/.vite/
+frontend/.cache/
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 测试产物与截图（不进版本库，体积大且与源码无关）
+tests/reports/
+.playwright/
+playwright-report/
+test-results/
+frontend/acceptance-shots/
+frontend/screenshots/
+frontend/shots/
+**/screenshots/
+
+# 工具/编辑器元数据
+.workbuddy/
+
+# 前端子目录 CI 配置(非仓库级 workflow, 不进库)
+frontend/.github/
+
+# 运行/测试日志(不进版本库)
+*.log

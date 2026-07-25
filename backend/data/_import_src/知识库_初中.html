@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K12 AI与编程知识库 - 初中</title>
+<style>
+:root {
+  --bg: #f8f9fc;
+  --surface: #ffffff;
+  --surface2: #f0f2f8;
+  --border: #e0e3eb;
+  --text: #1a1a2e;
+  --text-dim: #5a6378;
+  --accent: #1a56db;
+  --accent2: #2d7d32;
+  --orange: #e65100;
+  --cyan: #00697a;
+  --purple: #6a1b9a;
+  --pink: #ad1457;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  line-height: 1.8;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px 60px;
+}
+.hero {
+  text-align: center;
+  padding: 60px 20px 40px;
+  background: linear-gradient(135deg, #e3f0ff, #f0e3ff);
+  border-radius: 16px;
+  margin: 20px 0;
+}
+.hero h1 {
+  font-size: 2rem;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+.hero .meta {
+  color: var(--text-dim);
+  font-size: 1rem;
+  margin: 4px 0;
+}
+.hero .badges {
+  margin-top: 16px;
+}
+.badge {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin: 0 4px;
+}
+.badge-blue { background: #e3f0ff; color: var(--accent); }
+.badge-green { background: #e8f5e9; color: var(--accent2); }
+.badge-orange { background: #fff3e0; color: var(--orange); }
+.section-desc {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin: 20px 0;
+  color: var(--text-dim);
+  font-size: 0.95rem;
+}
+h2.subject-title {
+  font-size: 1.5rem;
+  margin: 40px 0 20px;
+  padding: 12px 20px;
+  background: linear-gradient(135deg, var(--accent), var(--cyan));
+  color: white;
+  border-radius: 10px;
+}
+.kp-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px 28px;
+  margin: 20px 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  transition: box-shadow 0.2s;
+}
+.kp-card:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+.kp-title {
+  font-size: 1.25rem;
+  color: var(--accent2);
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--border);
+}
+.kp-content {
+  color: var(--text);
+  font-size: 0.95rem;
+  line-height: 1.9;
+}
+.kp-content p {
+  margin: 8px 0;
+}
+.kp-content pre {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  overflow-x: auto;
+  margin: 12px 0;
+}
+.kp-content code {
+  font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+  font-size: 0.85rem;
+  color: #c678dd;
+}
+.kp-content pre code {
+  color: #333;
+}
+.kp-section {
+  margin: 16px 0;
+  padding: 12px 16px;
+  border-radius: 8px;
+}
+.kp-key-points {
+  background: #fff8e1;
+  border-left: 4px solid var(--orange);
+}
+.kp-examples {
+  background: #e0f7fa;
+  border-left: 4px solid var(--cyan);
+}
+.kp-fun-fact {
+  background: #f3e5f5;
+  border-left: 4px solid var(--purple);
+}
+.kp-section-title {
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+}
+.kp-key-points .kp-section-title { color: var(--orange); }
+.kp-examples .kp-section-title { color: var(--cyan); }
+.kp-fun-fact .kp-section-title { color: var(--purple); }
+.kp-section ul {
+  list-style: none;
+  padding-left: 8px;
+}
+.kp-section li {
+  padding: 3px 0;
+  font-size: 0.9rem;
+}
+.kp-section li::before {
+  content: "• ";
+  font-weight: bold;
+}
+.kp-key-points li::before { color: var(--orange); }
+.kp-examples li::before { color: var(--cyan); }
+.toc {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin: 20px 0;
+}
+.toc h3 {
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+.toc ul {
+  list-style: none;
+  padding-left: 0;
+}
+.toc li {
+  padding: 4px 0;
+  font-size: 0.9rem;
+}
+.toc a {
+  color: var(--text-dim);
+  text-decoration: none;
+}
+.toc a:hover { color: var(--accent); }
+footer {
+  text-align: center;
+  padding: 30px 0;
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--border);
+  margin-top: 40px;
+}
+@media print {
+  .kp-card { break-inside: avoid; }
+  body { max-width: none; }
+}
+</style>
+</head>
+<body>
+
+
+<div class="hero">
+  <h1>K12 AI与编程知识库</h1>
+  <div class="meta">初中（7-9年级）</div>
+  <div class="meta">适用年龄：12-15岁</div>
+  <div class="badges">
+    <span class="badge badge-blue">人工智能</span>
+    <span class="badge badge-green">编程</span>
+    <span class="badge badge-orange">初中</span>
+  </div>
+</div>
+
+
+<div class="section-desc">本知识库面向初中学生，系统讲解人工智能核心技术（机器学习、深度学习、计算机视觉、自然语言处理）及AI伦理，同时深入Python编程进阶知识（函数、数据结构、算法入门）。内容注重理论与实践结合，培养学生的计算思维和AI素养。</div>
+
+<div class="toc"><h3>目录</h3><ul>
+<li><strong>人工智能技术</strong><ul>
+<li><a href="#人工智能技术_1">1. 机器学习基础原理</a></li>
+<li><a href="#人工智能技术_2">2. 深度学习与神经网络</a></li>
+<li><a href="#人工智能技术_3">3. 计算机视觉——让AI“看”世界</a></li>
+<li><a href="#人工智能技术_4">4. 自然语言处理——让AI“听懂”和“说话”</a></li>
+<li><a href="#人工智能技术_5">5. AI伦理与责任</a></li>
+</ul></li>
+<li><strong>编程基础</strong><ul>
+<li><a href="#编程基础_1">1. Python函数与模块</a></li>
+<li><a href="#编程基础_2">2. 数据结构基础——列表、字典、元组</a></li>
+<li><a href="#编程基础_3">3. 算法入门——排序与搜索</a></li>
+<li><a href="#编程基础_4">4. 文件操作与异常处理</a></li>
+</ul></li>
+</ul></div>
+<h2 class="subject-title">人工智能技术</h2>
+<div class="kp-card" id="人工智能技术_1">
+<div class="kp-title">1. 机器学习基础原理</div>
+<div class="kp-content">
+<p>机器学习是人工智能的核心技术之一，它使计算机能够从数据中自动学习规律和模式，而无需明确编程。</p>
+<p>一、机器学习的基本流程</p>
+<p>1. 数据收集：收集与任务相关的数据。比如要做一个识别垃圾邮件的系统，需要收集大量邮件（包括垃圾邮件和正常邮件）。</p>
+<p>2. 数据预处理：对数据进行清洗和整理。包括去除重复数据、处理缺失值、将数据转换为计算机能处理的格式等。</p>
+<p>3. 特征提取：从数据中提取有用的信息。比如从邮件中提取发件人地址、关键词出现频率、邮件长度等特征。</p>
+<p>4. 模型训练：选择合适的算法，用数据来"训练"模型。模型会不断调整参数，让预测结果越来越准确。</p>
+<p>5. 模型评估：用测试数据来检验模型的效果。常用的评估指标有准确率（预测正确的比例）、精确率、召回率等。</p>
+<p>6. 模型应用：将训练好的模型应用到实际问题中。</p>
+<p>二、常见的机器学习算法</p>
+<p>1. 线性回归：用于预测连续的数值。比如根据房屋面积预测房价。</p>
+<p>2. 逻辑回归：用于分类问题。比如判断一封邮件是否为垃圾邮件。</p>
+<p>3. 决策树：通过一系列问题来做决策。像流程图一样，每个节点是一个判断条件。</p>
+<p>4. K近邻（KNN）：根据最近的K个邻居来判断。比如根据用户相似的电影偏好来推荐电影。</p>
+<p>5. 聚类算法：将相似的数据自动分组。比如将顾客按消费习惯分组。</p>
+<p>三、过拟合与欠拟合</p>
+<p>训练模型时要注意两个问题：</p>
+<p>过拟合：模型把训练数据"背"得太好了，连噪声都记住了，导致对新数据的预测效果差。就像一个学生只会死记硬背，遇到新题就不会了。</p>
+<p>欠拟合：模型太简单了，没有学到数据的规律。就像一个学生什么都没学会，连基本题都做不对。</p>
+<p>好的模型应该在训练数据和新数据上都有好的表现，这叫做"泛化能力"强。</p>
+<p>理解机器学习的基本原理，是深入学习AI的重要基础。</p>
+</div>
+<div class="kp-section kp-key-points">
+<div class="kp-section-title">关键要点</div><ul>
+<li>机器学习流程：数据收集→预处理→特征提取→训练→评估→应用</li>
+<li>常见算法：线性回归、逻辑回归、决策树、KNN、聚类</li>
+<li>要避免过拟合和欠拟合，追求好的泛化能力</li>
+</ul></div>
+<div class="kp-section kp-examples">
+<div class="kp-section-title">生活实例</div><ul>
+<li>垃圾邮件识别</li>
+<li>房价预测</li>
+<li>电影推荐</li>
+<li>顾客分组</li>
+</ul></div>
+<div class="kp-section kp-fun-fact">
+<div class="kp-section-title">趣味知识</div>
+<p>Google的搜索引擎就是在用机器学习不断优化搜索结果，每天处理超过35亿次搜索！</p>
+</div>
+</div>
+<div class="kp-card" id="人工智能技术_2">
+<div class="kp-title">2. 深度学习与神经网络</div>
+<div class="kp-content">
+<p>深度学习是机器学习的一个分支，它使用"神经网络"来模拟人脑的学习方式。深度学习在图像识别、语音识别、自然语言处理等领域取得了突破性进展。</p>
+<p>一、什么是神经网络</p>
+<p>神经网络的灵感来自人脑中的神经元。人脑有大约860亿个神经元，它们互相连接，形成了一个强大的信息处理网络。</p>
+<p>人工神经网络由很多"人工神经元"（也叫节点）组成，这些节点分层排列：</p>
+<p>- 输入层：接收数据。比如识别图片时，输入层接收图片的像素值。</p>
+<p>- 隐藏层：在输入层和输出层之间，负责处理和提取特征。隐藏层可以有很多层，"深度"学习就是指有很多隐藏层。</p>
+<p>- 输出层：给出最终结果。比如判断图片是不是猫，输出层给出"是猫"或"不是猫"。</p>
+<p>每个神经元接收上一层的数据，乘以"权重"（表示重要性），加起来后再经过一个"激活函数"处理，然后传给下一层。</p>
+<p>二、深度学习为什么强大</p>
+<p>1. 自动特征提取：传统机器学习需要人工设计特征，而深度学习能自动从数据中学习有用的特征。</p>
+<p>2. 处理复杂问题：有很多层的神经网络能学习非常复杂的模式，适合处理图像、语音、语言等复杂数据。</p>
+<p>3. 大数据驱动：数据越多，深度学习模型通常越准确。</p>
+<p>三、常见的神经网络类型</p>
+<p>1. 卷积神经网络（CNN）：特别擅长处理图像。它通过"卷积"操作来提取图像中的特征，如边缘、纹理、形状等。</p>
+<p>2. 循环神经网络（RNN）：适合处理序列数据，如文字、语音、时间序列。它有"记忆"功能，能记住之前的信息。</p>
+<p>3. Transformer：目前最流行的架构，大语言模型（如GPT）就是基于Transformer。它使用"注意力机制"来理解文字之间的关系。</p>
+<p>四、深度学习的挑战</p>
+<p>1. 需要大量数据和计算资源</p>
+<p>2. 模型像一个"黑箱"，难以解释为什么做出某个判断</p>
+<p>3. 训练时间长，需要专业的硬件（如GPU）</p>
+<p>深度学习是现代AI的核心技术，了解它的基本原理有助于理解各种AI应用背后的原理。</p>
+</div>
+<div class="kp-section kp-key-points">
+<div class="kp-section-title">关键要点</div><ul>
+<li>神经网络模拟人脑结构，由输入层、隐藏层、输出层组成</li>
+<li>深度学习能自动提取特征，适合处理复杂数据</li>
+<li>常见类型：CNN（图像）、RNN（序列）、Transformer（语言）</li>
+</ul></div>
+<div class="kp-section kp-examples">
+<div class="kp-section-title">生活实例</div><ul>
+<li>CNN用于人脸识别</li>
+<li>RNN用于语音识别</li>
+<li>Transformer用于ChatGPT</li>
+</ul></div>
+<div class="kp-section kp-fun-fact">
+<div class="kp-section-title">趣味知识</div>
+<p>GPT-3模型有1750亿个参数，训练它花费了数千万美元的电费！</p>
+</div>
+</div>
+<div class="kp-card" id="人工智能技术_3">
+<div class="kp-title">3. 计算机视觉——让AI“看”世界</div>
+<div class="kp-content">
+<p>计算机视觉是AI的一个重要领域，它的目标是让计算机能够"看懂"图片和视频中的内容。</p>
+<p>一、计算机视觉的基本任务</p>
+<p>1. 图像分类：判断图片属于哪个类别。比如判断一张图片是猫还是狗。</p>
+<p>2. 目标检测：不仅识别图片中有什么，还要标出它们的位置。比如在自动驾驶中，检测出行人、车辆、红绿灯的位置。</p>
+<p>3. 图像分割：把图片中的每个像素分类，精确地分出不同物体。比如把医学影像中的器官分割出来。</p>
+<p>4. 人脸识别：识别图片中的人是谁。用于手机解锁、门禁系统等。</p>
+<p>5. 光学字符识别（OCR）：把图片中的文字转换成可编辑的文本。比如扫描文档转成Word。</p>
+<p>二、计算机视觉怎么工作</p>
+<p>计算机"看"图片的方式和人不同。对计算机来说，一张图片就是一个数字矩阵——每个像素点有一个或多个数值表示颜色。</p>
+<p>计算机视觉的流程：</p>
+<p>1. 图像采集：通过摄像头或扫描仪获取图片</p>
+<p>2. 图像预处理：调整大小、去噪、增强对比度等</p>
+<p>3. 特征提取：用算法（如CNN）提取图像中的特征</p>
+<p>4. 分类/检测：根据特征判断图像中的内容</p>
+<p>5. 输出结果：给出识别结果</p>
+<p>三、计算机视觉的应用</p>
+<p>- 自动驾驶：识别道路、行人、车辆、交通标志</p>
+<p>- 医疗影像：辅助诊断X光片、CT、MRI</p>
+<p>- 安防监控：异常行为检测、人脸识别</p>
+<p>- 工业检测：检查产品质量，发现缺陷</p>
+<p>- 增强现实（AR）：在真实画面上叠加虚拟信息</p>
+<p>- 农业：识别病虫害，监测作物生长</p>
+<p>四、计算机视觉的挑战</p>
+<p>- 光照变化：同一物体在不同光线下的样子差别很大</p>
+<p>- 遮挡：物体被部分挡住时难以识别</p>
+<p>- 视角变化：从不同角度看同一物体，样子不同</p>
+<p>- 计算量大：处理高清图片和视频需要大量计算</p>
+<p>随着深度学习技术的发展，计算机视觉的能力在不断提升，越来越多的应用正在改变我们的生活。</p>
+</div>
+<div class="kp-section kp-key-points">
+<div class="kp-section-title">关键要点</div><ul>
+<li>计算机视觉让AI“看懂”图片和视频</li>
+<li>基本任务包括分类、检测、分割、识别、OCR</li>
+<li>应用广泛：自动驾驶、医疗、安防、工业等</li>
+</ul></div>
+<div class="kp-section kp-examples">
+<div class="kp-section-title">生活实例</div><ul>
+<li>手机人脸解锁</li>
+<li>自动驾驶识别行人</li>
+<li>扫描文档转文字</li>
+<li>医学影像诊断</li>
+</ul></div>
+<div class="kp-section kp-fun-fact">
+<div class="kp-section-title">趣味知识</div>
+<p>你的手机相册能自动把照片按“猫”“狗”“风景”分类，这就是计算机视觉在帮忙！</p>
+</div>
+</div>
+<div class="kp-card" id="人工智能技术_4">
+<div class="kp-title">4. 自然语言处理——让AI“听懂”和“说话”</div>
+<div class="kp-content">
+<p>自然语言处理（NLP）是AI的另一个重要领域，它的目标是让计算机能够理解、生成和处理人类语言。</p>
+<p>一、NLP的主要任务</p>
+<p>1. 文本分类：判断一段文字属于什么类别。比如判断一篇新闻是体育新闻还是科技新闻，判断一条评论是正面还是负面。</p>
+<p>2. 机器翻译：把一种语言翻译成另一种语言。比如Google翻译可以把中文翻译成英文。</p>
+<p>3. 问答系统：理解用户的问题，给出准确的答案。比如智能客服、Siri等语音助手。</p>
+<p>4. 文本生成：根据输入生成新的文字。比如ChatGPT能写文章、写代码、写诗。</p>
+<p>5. 命名实体识别：从文本中识别出人名、地名、机构名等。比如从新闻中提取"北京""清华大学"等地名和机构名。</p>
+<p>6. 情感分析：判断一段文字表达的是积极还是消极的情感。常用于分析产品评论、社交媒体舆论。</p>
+<p>二、NLP的发展历程</p>
+<p>第一阶段：基于规则（1950-1980年代）</p>
+<p>科学家们试图通过编写语法规则让计算机理解语言。但人类语言太复杂了，规则写不完。</p>
+<p>第二阶段：统计方法（1990-2000年代）</p>
+<p>用统计学方法分析语言。比规则方法好很多，但理解能力有限。</p>
+<p>第三阶段：深度学习（2010年代至今）</p>
+<p>用神经网络来处理语言，特别是Transformer架构的出现，让NLP取得了巨大突破。ChatGPT等大语言模型就是这一阶段的成果。</p>
+<p>三、大语言模型</p>
+<p>大语言模型（LLM）是目前NLP最热门的方向。它通过"阅读"海量文本数据来学习语言规律，能做很多语言任务。</p>
+<p>LLM的特点：</p>
+<p>- 参数量大：GPT-3有1750亿个参数</p>
+<p>- 训练数据多：几乎"读"了互联网上所有的公开文本</p>
+<p>- 通用性强：一个模型能做很多不同的任务</p>
+<p>LLM的应用：</p>
+<p>- 智能对话（如ChatGPT）</p>
+<p>- 文章写作</p>
+<p>- 代码生成</p>
+<p>- 摘要提取</p>
+<p>- 语言翻译</p>
+<p>四、NLP的挑战</p>
+<p>- 语言的歧义性：同一句话可能有多种理解。比如"我要看书"中的"看书"可以理解为阅读，也可以理解为看病。</p>
+<p>- 语言的创造性：人类经常创造新词和新表达方式</p>
+<p>- 文化差异：不同语言有不同的文化背景</p>
+<p>- 常识理解：AI缺乏人类的常识，有时会犯低级错误</p>
+<p>NLP技术的发展正在让人和计算机的交流变得越来越自然，未来我们可能真的可以像和人聊天一样和计算机对话。</p>
+</div>
+<div class="kp-section kp-key-points">
+<div class="kp-section-title">关键要点</div><ul>
+<li>NLP让计算机理解和生成人类语言</li>
+<li>主要任务：分类、翻译、问答、生成、实体识别、情感分析</li>
+<li>大语言模型（LLM）是NLP的最新突破</li>
+</ul></div>
+<div class="kp-section kp-examples">
+<div class="kp-section-title">生活实例</div><ul>
+<li>Google翻译</li>
+<li>ChatGPT对话</li>
+<li>智能客服</li>
+<li>评论情感分析</li>
+</ul></div>
+<div class="kp-section kp-fun-fact">
+<div class="kp-section-title">趣味知识</div>
+<p>ChatGPT发布后仅2个月，月活用户就突破了1亿，成为史上增长最快的应用！</p>
+</div>
+</div>
+<div class="kp-card" id="人工智能技术_5">
+<div class="kp-title">5. AI伦理与责任</div>
+<div class="kp-content">
+<p>随着AI技术的快速发展，AI伦理问题越来越受到关注。我们在发展AI的同时，必须认真思考AI带来的道德和社会问题。</p>
+<p>一、隐私与数据保护</p>
+<p>AI需要大量数据来训练，但这些数据中可能包含个人隐私。比如人脸识别数据、医疗记录、聊天记录等。如果这些数据被不当使用，会严重侵犯个人隐私。</p>
+<p>解决方向：</p>
+<p>- 数据匿名化：去除数据中的个人身份信息</p>
+<p>- 用户知情同意：使用用户数据前要告知并征得同意</p>
+<p>- 数据最小化原则：只收集必要的数据</p>
+<p>二、算法偏见</p>
+<p>AI的判断可能存在偏见，因为它学习的数据本身就可能包含偏见。比如：</p>
+<p>- 招聘AI可能偏向某一性别或种族</p>
+<p>- 人脸识别对某些人群的准确率较低</p>
+<p>- 贷款审批AI可能歧视某些地区的人</p>
+<p>解决方向：</p>
+<p>- 使用更多样、更平衡的训练数据</p>
+<p>- 定期审计AI系统的公平性</p>
+<p>- 提高AI决策的透明度</p>
+<p>三、AI与就业</p>
+<p>AI自动化可能取代一些工作岗位，特别是重复性高的工作。但同时也会创造新的工作岗位。关键是要帮助受影响的人学习新技能，适应变化。</p>
+<p>四、AI安全</p>
+<p>- 对抗攻击：有人可能故意制造假数据来欺骗AI</p>
+<p>- 深度伪造（Deepfake）：用AI生成逼真的假视频，可能被用于诈骗</p>
+<p>- 自主武器：AI武器系统的伦理争议</p>
+<p>五、AI责任归属</p>
+<p>当AI犯错时，谁来负责？是开发者、使用者还是AI本身？比如自动驾驶汽车出了事故，责任在谁？这是法律和伦理需要解决的问题。</p>
+<p>六、AI发展的原则</p>
+<p>1. 以人为本：AI应该服务于人类福祉</p>
+<p>2. 公平公正：AI不应歧视任何群体</p>
+<p>3. 透明可解释：AI的决策过程应该可以被理解</p>
+<p>4. 安全可控：AI系统应该安全可靠，可以被人类控制</p>
+<p>5. 隐私保护：AI应尊重和保护个人隐私</p>
+<p>作为未来的AI使用者和开发者，我们需要了解这些伦理问题，负责任地使用和发展AI技术。技术本身没有好坏，关键在于我们怎么使用它。</p>
+</div>
+<div class="kp-section kp-key-points">
+<div class="kp-section-title">关键要点</div><ul>
+<li>AI伦理包括隐私保护、算法偏见、就业影响、AI安全、责任归属</li>
+<li>AI发展应以人为本、公平公正、透明可解释、安全可控</li>
+<li>每个人都要负责任地使用AI</li>
+</ul></div>
+<div class="kp-section kp-examples">
+<div class="kp-section-title">生活实例</div><ul>
+<li>人脸识别的隐私问题</li>
+<li>招聘AI的性别偏见</li>
+<li>Deepfake假视频</li>
+<li>自动驾驶事故责任</li>
+</ul></div>
+<div class="kp-section kp-fun-fact">
+<div class="kp-section-title">趣味知识</div>
+<p>欧盟已经通过了《AI法案》，这是世界上第一部全面规范AI使用的法律！</p>
+</div>
+</div>
+<h2 class="subject-title">编程基础</h2>
+<div class="kp-card" id="编程基础_1">
+<div class="kp-title">1. Python函数与模块</div>
+<div class="kp-content">
+<p>函数是编程中非常重要的概念，它可以把一段代码"打包"起来，方便重复使用。</p>
+<p>一、定义函数</p>
+<p>在Python中，用def关键字来定义函数：</p>
+<pre><code>def greet(name):
+    print("你好，" + name + "！")</code></pre>
+<p>这个函数叫greet，接收一个参数name，功能是打印问候语。定义函数不会立即执行，需要"调用"才会运行：</p>
+<pre><code>greet("小明")    # 显示：你好，小明！
+greet("小红")    # 显示：你好，小红！</code></pre>
+<p>二、函数的返回值</p>
+<p>函数可以返回一个结果，用return关键字：</p>
+<pre><code>def add(a, b):
+    return a + b
+
+result = add(3, 5)
+print(result)    # 显示：8</code></pre>
+<p>return和print的区别：</p>
+<p>- print是显示在屏幕上，人能看到</p>
+<p>- return是把结果传回给程序，程序可以用这个结果继续计算</p>
+<p>三、默认参数</p>
+<p>函数可以有默认参数值：</p>
+<pre><code>def greet(name, greeting="你好"):
+    print(greeting + "，" + name + "！")
+
+greet("小明")           # 显示：你好，小明！
+greet("小明", "早上好")  # 显示：早上好，小明！</code></pre>
+<p>四、模块</p>
+<p>模块就是一个Python文件，里面定义了很多函数和变量，可以被其他程序使用。</p>
+<p>Python有很多内置模块，比如math模块：</p>
+<pre><code>import math
+
+print(math.pi)           # 显示：3.141592653589793
+print(math.sqrt(16))     # 显示：4.0（平方根）
+print(math.ceil(3.2))    # 显示：4（向上取整）
+print(math.floor(3.8))   # 显示：3（向下取整）</code></pre>
+<p>还可以只导入需要的函数：</p>
+<pre><code>from math import sqrt, pi
+print(sqrt(25))    # 直接用sqrt，不需要加math.</code></pre>
+<p>五、自定义模块</p>
+<p>你可以把自己的函数保存成一个.py文件，然后在其他程序中导入使用。比如把一些工具函数保存在my_tools.py中：</p>
+<pre><code># my_tools.py
+def is_even(n):
+    return n % 2 == 0
+
+def is_prime(n):
+    if n &lt; 2:
+        return False
+    for i in range(2, n):
+        if n % i == 0:
+            return False
+    return True</code></pre>
+<p>然后在另一个文件中使用：</p>
+<pre><code>from my_tools import is_even, is_prime
+
+print(is_even(4))     # True
+print(is_prime(7))    # True</code></pre>
+<p>函数和模块让代码更有条理、更易维护、更易复用。这是编程从"写脚本"到"写工程"的重要一步！</p>
+</div>
+<div class="kp-section kp-key-points">
+<div class="kp-section-title">关键要点</div><ul>
+<li>函数用def定义，可以接收参数和返回值</li>
+<li>return返回结果，print只是显示</li>
+<li>模块是可复用的Python文件</li>
+<li>用import导入模块</li>
+</ul></div>
+<div class="kp-section kp-examples">
+<div class="kp-section-title">生活实例</div><ul>
+<li>定义greet函数问候</li>
+<li>add函数返回和</li>
+<li>math模块计算平方根</li>
+</ul></div>
+<div class="kp-section kp-fun-fact">
+<div class="kp-section-title">趣味知识</div>
+<p>Python标准库有超过200个内置模块，涵盖文件操作、网络通信、数学计算等各种功能！</p>
+</div>
+</div>
+<div class="kp-card" id="编程基础_2">
+<div class="kp-title">2. 数据结构基础——列表、字典、元组</div>
+<div class="kp-content">
+<p>数据结构是组织和存储数据的方式，选择合适的数据结构可以让程序更高效。</p>
+<p>一、列表（List）</p>
+<p>列表是最常用的数据结构，可以存储多个数据：</p>
+<pre><code>fruits = ["苹果", "香蕉", "橘子"]
+numbers = [1, 2, 3, 4, 5]
+mixed = [1, "hello", 3.14, True]</code></pre>
+<p>列表的基本操作：</p>
+<pre><code>fruits = ["苹果", "香蕉", "橘子"]
+
+# 访问元素（从0开始计数）
+print(fruits[0])     # 苹果
+print(fruits[-1])    # 橘子（-1表示最后一个）
+
+# 修改元素
+fruits[1] = "葡萄"
+
+# 添加元素
+fruits.append("西瓜")    # 添加到末尾
+fruits.insert(0, "芒果")  # 在指定位置插入
+
+# 删除元素
+fruits.remove("葡萄")    # 按值删除
+fruits.pop()             # 删除末尾元素
+del fruits[0]            # 按索引删除
+
+# 其他操作
+print(len(fruits))       # 列表长度
+fruits.sort()            # 排序
+fruits.reverse()         # 反转</code></pre>
+<p>遍历列表：</p>
+<pre><code>for fruit in fruits:
+    print(fruit)</code></pre>
+<p>二、字典（Dictionary）</p>
+<p>字典用"键-值"对存储数据，就像查字典一样，通过"键"快速找到"值"：</p>
+<pre><code>student = {
+    "name": "小明",
+    "age": 13,
+    "grade": "初一",
+    "scores": [90, 85, 92]
+}
+
+# 访问
+print(student["name"])       # 小明
+print(student.get("age"))    # 13
+
+# 修改/添加
+student["age"] = 14          # 修改
+student["email"] = "xm@qq.com"  # 添加新键值对
+
+# 删除
+del student["email"]
+
+# 遍历
+for key, value in student.items():
+    print(key, ":", value)</code></pre>
+<p>字典适合存储有对应关系的数据，比如学生信息、商品价格等。</p>
+<p>三、元组（Tuple）</p>
+<p>元组和列表类似，但一旦创建就不能修改（不可变）：</p>
+<pre><code>point = (3, 4)
+rgb = (255, 128, 0)
+
+print(point[0])    # 3
+print(len(rgb))    # 3
+# point[0] = 5     # 报错！元组不能修改</code></pre>
+<p>元组适合存储不该改变的数据，如坐标、颜色值等。</p>
+<p>四、选择合适的数据结构</p>
+<p>- 需要有序、可修改的数据 → 用列表</p>
+<p>- 需要键值对应的数据 → 用字典</p>
+<p>- 需要有序、不可修改的数据 → 用元组</p>
+<p>- 需要不重复的数据 → 用集合（set）</p>
+<p>掌握数据结构是编程进阶的关键，它直接影响程序的效率和可读性。</p>
+</div>
+<div class="kp-section kp-key-points">
+<div class="kp-section-title">关键要点</div><ul>
+<li>列表可修改、有序，用方括号[]</li>
+<li>字典用键值对存储，用花括号{}</li>
+<li>元组不可修改，用圆括号()</li>
+<li>选择合适的数据结构提高效率</li>
+</ul></div>
+<div class="kp-section kp-examples">
+<div class="kp-section-title">生活实例</div><ul>
+<li>列表存储水果名</li>
+<li>字典存储学生信息</li>
+<li>元组存储坐标</li>
+</ul></div>
+<div class="kp-section kp-fun-fact">
+<div class="kp-section-title">趣味知识</div>
+<p>Python的列表在底层是用动态数组实现的，所以按索引访问特别快，但在头部插入元素比较慢！</p>
+</div>
+</div>
+<div class="kp-card" id="编程基础_3">
+<div class="kp-title">3. 算法入门——排序与搜索</div>
+<div class="kp-content">
+<p>算法是解决问题的步骤和方法。好的算法可以用更少的时间和空间完成任务。让我们学习两个最基础的算法：排序和搜索。</p>
+<p>一、排序算法</p>
+<p>1. 冒泡排序</p>
+<p>冒泡排序是最简单的排序算法。它重复地比较相邻的两个元素，如果顺序不对就交换，就像大的数字"冒泡"到后面一样。</p>
+<pre><code>def bubble_sort(arr):
+    n = len(arr)
+    for i in range(n - 1):
+        for j in range(n - 1 - i):
+            if arr[j] &gt; arr[j + 1]:
+                arr[j], arr[j + 1] = arr[j + 1], arr[j]
+    return arr
+
+print(bubble_sort([5, 2, 8, 1, 9, 3]))
+# 结果：[1, 2, 3, 5, 8, 9]</code></pre>
+<p>冒泡排序的过程（以[5,2,8,1]为例）：</p>
+<p>第一轮：[2,5,1,8] → [2,1,5,8] → [1,2,5,8]</p>
+<p>第二轮：[1,2,5,8]（已经排好了）</p>
+<p>2. 选择排序</p>
+<p>每次找到最小的元素，放到前面。</p>
+<pre><code>def selection_sort(arr):
+    n = len(arr)
+    for i in range(n - 1):
+        min_idx = i
+        for j in range(i + 1, n):
+            if arr[j] &lt; arr[min_idx]:
+                min_idx = j
+        arr[i], arr[min_idx] = arr[min_idx], arr[i]
+    return arr</code></pre>
+<p>3. Python内置排序</p>
+<p>实际编程中，直接用Python内置的sort方法，它使用的是更高效的Timsort算法：</p>
+<pre><code>arr = [5, 2, 8, 1, 9, 3]
+arr.sort()                # 原地排序
+print(arr)                # [1, 2, 3, 5, 8, 9]
+
+new_arr = sorted([5, 2, 8, 1])  # 返回新列表
+print(new_arr)                   # [1, 2, 5, 8]</code></pre>
+<p>二、搜索算法</p>
+<p>1. 线性搜索</p>
+<p>从头到尾逐个查找，最简单但效率低：</p>
+<pre><code>def linear_search(arr, target):
+    for i in range(len(arr)):
+        if arr[i] == target:
+            return i
+    return -1
+
+print(linear_search([3, 7, 1, 9, 5], 9))  # 结果：3（索引为3）</code></pre>
+<p>2. 二分搜索</p>
+<p>要求数组已排序，每次从中间开始找，效率很高：</p>
+<pre><code>def binary_search(arr, target):
+    left, right = 0, len(arr) - 1
+    while left &lt;= right:
+        mid = (left + right) // 2
+        if arr[mid] == target:
+            return mid
+        elif arr[mid] &lt; target:
+            left = mid + 1
+        else:
+            right = mid - 1
+    return -1
+
+print(binary_search([1, 3, 5, 7, 9, 11], 7))  # 结果：3</code></pre>
+<p>二分搜索的原理：每次比较中间元素，如果目标比中间大，就在右半边找；如果小，就在左半边找。每次排除一半的数据，非常高效。</p>
+<p>三、算法效率</p>
+<p>我们用"时间复杂度"来衡量算法的效率，用大O表示法：</p>
+<p>- O(1)：常数时间，最快</p>
+<p>- O(log n)：对数时间，如二分搜索</p>
+<p>- O(n)：线性时间，如线性搜索</p>
+<p>- O(n log n)：如内置排序</p>
+<p>- O(n²)：平方时间，如冒泡排序</p>
+<p>当数据量很大时，算法效率的差异非常明显。比如在100万个数据中搜索：</p>
+<p>- 线性搜索：最多100万次比较</p>
+<p>- 二分搜索：最多约20次比较！</p>
+<p>学习算法不仅是学习代码，更重要的是学习解决问题的思维方式。</p>
+</div>
+<div class="kp-section kp-key-points">
+<div class="kp-section-title">关键要点</div><ul>
+<li>排序算法：冒泡排序、选择排序、内置sort</li>
+<li>搜索算法：线性搜索、二分搜索</li>
+<li>用大O表示法衡量算法效率</li>
+<li>二分搜索要求数据已排序</li>
+</ul></div>
+<div class="kp-section kp-examples">
+<div class="kp-section-title">生活实例</div><ul>
+<li>冒泡排序[5,2,8,1]</li>
+<li>二分搜索找数字</li>
+<li>Python内置sort排序</li>
+</ul></div>
+<div class="kp-section kp-fun-fact">
+<div class="kp-section-title">趣味知识</div>
+<p>Google的排序算法PageRank是Google创始人拉里·佩奇发明的，这个名字正是以他的姓氏（Page）命名的双关语！</p>
+</div>
+</div>
+<div class="kp-card" id="编程基础_4">
+<div class="kp-title">4. 文件操作与异常处理</div>
+<div class="kp-content">
+<p>在实际编程中，我们经常需要读取和写入文件，同时也要处理可能出现的错误。</p>
+<p>一、文件操作</p>
+<p>1. 写入文件</p>
+<pre><code># 写入文件（覆盖原有内容）
+with open("diary.txt", "w", encoding="utf-8") as f:
+    f.write("2024年1月1日
+")
+    f.write("今天我学习了Python文件操作。
+")
+    f.write("感觉很有趣！
+")
+
+# 追加内容（不覆盖）
+with open("diary.txt", "a", encoding="utf-8") as f:
+    f.write("这是后来追加的内容。
+")</code></pre>
+<p>with语句的好处是：使用完后会自动关闭文件，即使出错也不会忘记关闭。</p>
+<p>2. 读取文件</p>
+<pre><code># 读取整个文件
+with open("diary.txt", "r", encoding="utf-8") as f:
+    content = f.read()
+    print(content)
+
+# 逐行读取
+with open("diary.txt", "r", encoding="utf-8") as f:
+    for line in f:
+        print(line.strip())    # strip()去除行末换行符
+
+# 读取所有行到列表
+with open("diary.txt", "r", encoding="utf-8") as f:
+    lines = f.readlines()
+    print(lines)    # ['2024年1月1日
+', '今天...
+', ...]</code></pre>
+<p>3. 文件模式</p>
+<p>- "r"：读取（默认）</p>
+<p>- "w"：写入（覆盖）</p>
+<p>- "a"：追加</p>
+<p>- "r+"：读写</p>
+<p>二、异常处理</p>
+<p>程序运行时可能会出错，比如文件不存在、除以零等。如果不处理，程序会崩溃。用try-except可以优雅地处理错误：</p>
+<pre><code>try:
+    num = int(input("请输入一个数字："))
+    result = 100 / num
+    print(f"100除以{num}等于{result}")
+except ValueError:
+    print("输入的不是有效数字！")
+except ZeroDivisionError:
+    print("不能除以0！")
+except:
+    print("发生了未知错误")
+finally:
+    print("程序结束")    # 无论是否出错都会执行</code></pre>
+<p>常见的异常类型：</p>
+<p>- ValueError：值错误（如把"abc"转成数字）</p>
+<p>- ZeroDivisionError：除以零</p>
+<p>- FileNotFoundError：文件不存在</p>
+<p>- IndexError：索引越界</p>
+<p>- KeyError：字典键不存在</p>
+<p>- TypeError：类型错误</p>
+<p>三、综合示例：学生成绩管理</p>
+<pre><code>def save_scores(scores, filename="scores.txt"):
+    """保存成绩到文件"""
+    try:
+        with open(filename, "w", encoding="utf-8") as f:
+            for name, score in scores.items():
+                f.write(f"{name},{score}
+")
+        print("成绩已保存")
+    except IOError:
+        print("文件保存失败")
+
+def load_scores(filename="scores.txt"):
+    """从文件读取成绩"""
+    scores = {}
+    try:
+        with open(filename, "r", encoding="utf-8") as f:
+            for line in f:
+                name, score = line.strip().split(",")
+                scores[name] = int(score)
+    except FileNotFoundError:
+        print("文件不存在，将创建新文件")
+    except ValueError:
+        print("文件格式错误")
+    return scores
+
+# 使用
+scores = {"小明": 90, "小红": 85, "小刚": 92}
+save_scores(scores)
+loaded = load_scores()
+print(loaded)</code></pre>
+<p>文件操作和异常处理是实际编程中必不可少的技能，让程序更健壮、更实用。</p>
+</div>
+<div class="kp-section kp-key-points">
+<div class="kp-section-title">关键要点</div><ul>
+<li>用with open()操作文件，自动关闭</li>
+<li>文件模式：r读取、w写入、a追加</li>
+<li>try-except处理异常，防止程序崩溃</li>
+<li>finally无论是否出错都执行</li>
+</ul></div>
+<div class="kp-section kp-examples">
+<div class="kp-section-title">生活实例</div><ul>
+<li>写日记到文件</li>
+<li>读取成绩文件</li>
+<li>处理除以零错误</li>
+<li>处理文件不存在错误</li>
+</ul></div>
+<div class="kp-section kp-fun-fact">
+<div class="kp-section-title">趣味知识</div>
+<p>Python处理文件时指定encoding='utf-8'非常重要，否则在Windows上可能出现中文乱码！</p>
+</div>
+</div>
+
+<footer>
+  <p>K12 AI与编程知识库 | 初中 | 人工智能与编程学习</p>
+  <p>知识点共9个 | 学科2个</p>
+</footer>
+</body>
+</html>

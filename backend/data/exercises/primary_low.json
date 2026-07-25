@@ -1,0 +1,207 @@
+[
+  {
+    "id": "pl-1",
+    "title": "打印Hello World",
+    "description": "使用Python打印出'Hello World!'",
+    "grade_level": "primary_low",
+    "difficulty": 1,
+    "category": "基础",
+    "code_template": "# 使用Python打印出'Hello World!'\n# 请自己动手编写代码完成任务",
+    "test_cases": [
+      {
+        "input": "",
+        "expected": "Hello World!",
+        "hidden": false
+      }
+    ],
+    "hints": [
+      "使用print()函数可以输出内容",
+      "字符串需要用引号包裹"
+    ]
+  },
+  {
+    "id": "pl-2",
+    "title": "自我介绍",
+    "description": "打印出你的名字和年龄，格式为：我叫XXX，今年X岁",
+    "grade_level": "primary_low",
+    "difficulty": 1,
+    "category": "基础",
+    "code_template": "# 打印出你的名字和年龄，格式为：我叫XXX，今年X岁\n# 请自己动手编写代码完成任务",
+    "test_cases": [
+      {
+        "input": "",
+        "expected": "我叫小明，今年8岁",
+        "hidden": false
+      }
+    ],
+    "hints": [
+      "在print函数中直接写要输出的内容",
+      "注意逗号和空格"
+    ]
+  },
+  {
+    "id": "pl-3",
+    "title": "简单加法",
+    "description": "计算2加3的结果并打印出来",
+    "grade_level": "primary_low",
+    "difficulty": 1,
+    "category": "运算",
+    "code_template": "# 计算2加3的结果并打印出来\n# 请自己动手编写代码完成任务",
+    "test_cases": [
+      {
+        "input": "",
+        "expected": "5",
+        "hidden": false
+      }
+    ],
+    "hints": [
+      "Python中使用+号进行加法运算",
+      "直接打印计算结果"
+    ]
+  },
+  {
+    "id": "pl-4",
+    "title": "小海龟画正方形",
+    "description": "使用turtle库画出一个正方形",
+    "grade_level": "primary_low",
+    "difficulty": 2,
+    "category": "图形",
+    "code_template": "import turtle\n# 使用turtle库画出一个正方形\n# 请自己动手编写代码完成任务",
+    "test_cases": [
+      {
+        "input": "",
+        "expected": "",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "正方形有4条边",
+      "每次画完一条边后向右转90度",
+      "使用range(4)循环4次"
+    ]
+  },
+  {
+    "id": "pl-5",
+    "title": "小海龟画三角形",
+    "description": "使用turtle库画出一个等边三角形",
+    "grade_level": "primary_low",
+    "difficulty": 2,
+    "category": "图形",
+    "code_template": "import turtle\n# 使用turtle库画出一个等边三角形\n# 请自己动手编写代码完成任务",
+    "test_cases": [
+      {
+        "input": "",
+        "expected": "",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "三角形有3条边",
+      "等边三角形每个角是120度",
+      "每次转弯角度是120度"
+    ]
+  },
+  {
+    "id": "pl-6",
+    "title": "小海龟画圆",
+    "description": "使用turtle库画一个圆形",
+    "grade_level": "primary_low",
+    "difficulty": 2,
+    "category": "图形",
+    "code_template": "import turtle\n# 使用turtle库画一个圆形\n# 请自己动手编写代码完成任务",
+    "test_cases": [
+      {
+        "input": "",
+        "expected": "",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "使用circle()方法可以画圆",
+      "括号里的数字是圆的半径",
+      "运行成功即可完成本题"
+    ]
+  },
+  {
+    "id": "pl-7",
+    "title": "简单减法",
+    "description": "计算10减去4的结果并打印出来",
+    "grade_level": "primary_low",
+    "difficulty": 1,
+    "category": "运算",
+    "code_template": "# 计算10减去4的结果并打印出来\n# 请自己动手编写代码完成任务",
+    "test_cases": [
+      {
+        "input": "",
+        "expected": "6",
+        "hidden": false
+      }
+    ],
+    "hints": [
+      "Python中使用-号进行减法运算",
+      "直接打印计算结果"
+    ]
+  },
+  {
+    "id": "pl-8",
+    "title": "打印一排星星",
+    "description": "用print打印出5个星星：★★★★★",
+    "grade_level": "primary_low",
+    "difficulty": 1,
+    "category": "基础",
+    "code_template": "# 用print打印出5个星星：★★★★★\n# 请自己动手编写代码完成任务",
+    "test_cases": [
+      {
+        "input": "",
+        "expected": "★★★★★",
+        "hidden": false
+      }
+    ],
+    "hints": [
+      "字符串可以用*重复多次",
+      "'★' * 5表示把星星重复5次",
+      "注意使用英文引号"
+    ]
+  },
+  {
+    "id": "pl-9",
+    "title": "介绍我的爱好",
+    "description": "打印一句介绍自己爱好的话，例如：我喜欢画画",
+    "grade_level": "primary_low",
+    "difficulty": 1,
+    "category": "基础",
+    "code_template": "# 打印一句介绍自己爱好的话，例如：我喜欢画画\n# 请自己动手编写代码完成任务",
+    "test_cases": [
+      {
+        "input": "",
+        "expected": "我喜欢画画",
+        "hidden": false
+      }
+    ],
+    "hints": [
+      "直接用print输出你喜欢的句子",
+      "句子要用引号包裹"
+    ]
+  },
+  {
+    "id": "pl-10",
+    "title": "小海龟画长方形",
+    "description": "使用turtle库画一个长方形（长100，宽50）",
+    "grade_level": "primary_low",
+    "difficulty": 2,
+    "category": "图形",
+    "code_template": "import turtle\n# 使用turtle库画一个长方形（长100，宽50）\n# 请自己动手编写代码完成任务",
+    "test_cases": [
+      {
+        "input": "",
+        "expected": "",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "长方形有2条长边和2条宽边",
+      "循环2次，每次先画长再画宽",
+      "运行成功即可完成本题"
+    ]
+  }
+]

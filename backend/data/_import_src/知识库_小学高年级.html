@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K12 AI与编程知识库 - 小学高年级</title>
+<style>
+:root {
+  --bg: #f8f9fc;
+  --surface: #ffffff;
+  --surface2: #f0f2f8;
+  --border: #e0e3eb;
+  --text: #1a1a2e;
+  --text-dim: #5a6378;
+  --accent: #1a56db;
+  --accent2: #2d7d32;
+  --orange: #e65100;
+  --cyan: #00697a;
+  --purple: #6a1b9a;
+  --pink: #ad1457;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  line-height: 1.8;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px 60px;
+}
+.hero {
+  text-align: center;
+  padding: 60px 20px 40px;
+  background: linear-gradient(135deg, #e3f0ff, #f0e3ff);
+  border-radius: 16px;
+  margin: 20px 0;
+}
+.hero h1 {
+  font-size: 2rem;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+.hero .meta {
+  color: var(--text-dim);
+  font-size: 1rem;
+  margin: 4px 0;
+}
+.hero .badges {
+  margin-top: 16px;
+}
+.badge {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin: 0 4px;
+}
+.badge-blue { background: #e3f0ff; color: var(--accent); }
+.badge-green { background: #e8f5e9; color: var(--accent2); }
+.badge-orange { background: #fff3e0; color: var(--orange); }
+.section-desc {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin: 20px 0;
+  color: var(--text-dim);
+  font-size: 0.95rem;
+}
+h2.subject-title {
+  font-size: 1.5rem;
+  margin: 40px 0 20px;
+  padding: 12px 20px;
+  background: linear-gradient(135deg, var(--accent), var(--cyan));
+  color: white;
+  border-radius: 10px;
+}
+.kp-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px 28px;
+  margin: 20px 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  transition: box-shadow 0.2s;
+}
+.kp-card:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+.kp-title {
+  font-size: 1.25rem;
+  color: var(--accent2);
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--border);
+}
+.kp-content {
+  color: var(--text);
+  font-size: 0.95rem;
+  line-height: 1.9;
+}
+.kp-content p {
+  margin: 8px 0;
+}
+.kp-content pre {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  overflow-x: auto;
+  margin: 12px 0;
+}
+.kp-content code {
+  font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+  font-size: 0.85rem;
+  color: #c678dd;
+}
+.kp-content pre code {
+  color: #333;
+}
+.kp-section {
+  margin: 16px 0;
+  padding: 12px 16px;
+  border-radius: 8px;
+}
+.kp-key-points {
+  background: #fff8e1;
+  border-left: 4px solid var(--orange);
+}
+.kp-examples {
+  background: #e0f7fa;
+  border-left: 4px solid var(--cyan);
+}
+.kp-fun-fact {
+  background: #f3e5f5;
+  border-left: 4px solid var(--purple);
+}
+.kp-section-title {
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+}
+.kp-key-points .kp-section-title { color: var(--orange); }
+.kp-examples .kp-section-title { color: var(--cyan); }
+.kp-fun-fact .kp-section-title { color: var(--purple); }
+.kp-section ul {
+  list-style: none;
+  padding-left: 8px;
+}
+.kp-section li {
+  padding: 3px 0;
+  font-size: 0.9rem;
+}
+.kp-section li::before {
+  content: "• ";
+  font-weight: bold;
+}
+.kp-key-points li::before { color: var(--orange); }
+.kp-examples li::before { color: var(--cyan); }
+.toc {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin: 20px 0;
+}
+.toc h3 {
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+.toc ul {
+  list-style: none;
+  padding-left: 0;
+}
+.toc li {
+  padding: 4px 0;
+  font-size: 0.9rem;
+}
+.toc a {
+  color: var(--text-dim);
+  text-decoration: none;
+}
+.toc a:hover { color: var(--accent); }
+footer {
+  text-align: center;
+  padding: 30px 0;
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--border);
+  margin-top: 40px;
+}
+@media print {
+  .kp-card { break-inside: avoid; }
+  body { max-width: none; }
+}
+</style>
+</head>
+<body>
+
+
+<div class="hero">
+  <h1>K12 AI与编程知识库</h1>
+  <div class="meta">小学高年级（4-6年级）</div>
+  <div class="meta">适用年龄：9-12岁</div>
+  <div class="badges">
+    <span class="badge badge-blue">人工智能</span>
+    <span class="badge badge-green">编程</span>
+    <span class="badge badge-orange">小学高年级</span>
+  </div>
+</div>
+
+
+<div class="section-desc">本知识库面向小学4-6年级学生，在趣味性基础上增加了知识深度，系统介绍人工智能的基本概念、发展历程和编程入门知识。内容配有Python编程实例，帮助学生从图形化编程过渡到代码编程。</div>
+
+<div class="toc"><h3>目录</h3><ul>
+<li><strong>人工智能基础</strong><ul>
+<li><a href="#人工智能基础_1">1. 人工智能的定义与发展</a></li>
+<li><a href="#人工智能基础_2">2. AI的分类：弱AI与强AI</a></li>
+<li><a href="#人工智能基础_3">3. 机器学习初探</a></li>
+<li><a href="#人工智能基础_4">4. AI的常见应用场景</a></li>
+</ul></li>
+<li><strong>编程基础</strong><ul>
+<li><a href="#编程基础_1">1. Python入门——第一行代码</a></li>
+<li><a href="#编程基础_2">2. 变量与数据类型</a></li>
+<li><a href="#编程基础_3">3. 条件判断——让程序做选择</a></li>
+<li><a href="#编程基础_4">4. 循环——让程序重复做事</a></li>
+</ul></li>
+</ul></div>
+<h2 class="subject-title">人工智能基础</h2>
+<div class="kp-card" id="人工智能基础_1">
+<div class="kp-title">1. 人工智能的定义与发展</div>
+<div class="kp-content">
+<p>人工智能（Artificial Intelligence，简称AI）是计算机科学的一个重要分支，它的目标是让计算机能够模拟人类的智能行为，包括学习、推理、感知、理解语言和做出决策。</p>
+<p>AI的发展经历了几个重要阶段：</p>
+<p>第一阶段：诞生期（1956年）。在美国的达特茅斯学院，一群科学家首次提出了"人工智能"这个词。他们梦想着让机器像人一样思考。</p>
+<p>第二阶段：发展期（1960-1980年代）。科学家们开发了很多AI程序，有的能下棋，有的能做数学题。但当时的计算机太慢了，很多想法实现不了。</p>
+<p>第三阶段：低谷期（1980-1990年代）。因为技术限制，AI发展遇到了困难，很多人对AI失去了信心，这被称为"AI寒冬"。</p>
+<p>第四阶段：复兴期（2000年至今）。随着计算机变快、数据变多、算法变好，AI重新强大起来！特别是"深度学习"技术的突破，让AI能看图、听话、说话，变得越来越聪明。</p>
+<p>现在，AI已经可以帮助医生看病、帮助司机开车、帮助学生学习，成为了我们生活中不可缺少的一部分。了解AI的发展历史，能帮助我们更好地理解AI是什么，以及它能做什么和不能做什么。</p>
+</div>
+<div class="kp-section kp-key-points">
+<div class="kp-section-title">关键要点</div><ul>
+<li>AI是让计算机模拟人类智能的科学技术</li>
+<li>AI经历了诞生、发展、低谷、复兴四个阶段</li>
+<li>深度学习技术的突破让AI重新强大</li>
+</ul></div>
+<div class="kp-section kp-examples">
+<div class="kp-section-title">生活实例</div><ul>
+<li>AI下棋（AlphaGo）</li>
+<li>AI看病辅助诊断</li>
+<li>自动驾驶汽车</li>
+</ul></div>
+<div class="kp-section kp-fun-fact">
+<div class="kp-section-title">趣味知识</div>
+<p>1956年达特茅斯会议上提出“人工智能”概念时，与会者认为一个夏天就能解决AI的核心问题，但实际上用了超过60年！</p>
+</div>
+</div>
+<div class="kp-card" id="人工智能基础_2">
+<div class="kp-title">2. AI的分类：弱AI与强AI</div>
+<div class="kp-content">
+<p>人工智能可以分为两大类：弱人工智能和强人工智能。</p>
+<p>弱人工智能（也叫窄AI）：这种AI只擅长做一件或几件特定的事情。比如，下棋的AI只会下棋，不会做饭；语音助手能听懂你说话，但不会开车。我们目前看到的所有AI都是弱AI。</p>
+<p>弱AI的例子有很多：</p>
+<p>- 人脸识别：能认出照片里是谁，但不会做其他事</p>
+<p>- 语音助手：能回答问题、设闹钟，但不能替你写作业</p>
+<p>- 推荐系统：能推荐你喜欢的视频，但不能帮你做饭</p>
+<p>- 自动翻译：能把中文翻译成英文，但不能理解诗歌的美</p>
+<p>强人工智能（也叫通用AI）：这种AI像人一样，什么都能学、什么都能做。它能像人一样思考、创造、理解感情。不过，强AI目前还只存在于科幻电影里，科学家们还在研究中，什么时候能实现还不知道。</p>
+<p>有些科学家担心强AI可能会带来风险，所以在研究的同时，也在讨论怎么让AI安全、可控。这叫做"AI安全"研究。</p>
+<p>对我们来说，了解弱AI和强AI的区别很重要。现在我们使用的AI都是弱AI，它虽然很厉害，但只在自己擅长的领域厉害。我们不能指望AI什么都会做，但可以利用AI的优势来帮助我们的学习和生活。</p>
+</div>
+<div class="kp-section kp-key-points">
+<div class="kp-section-title">关键要点</div><ul>
+<li>弱AI只擅长特定任务</li>
+<li>强AI像人一样什么都能做（目前还没实现）</li>
+<li>我们目前使用的都是弱AI</li>
+</ul></div>
+<div class="kp-section kp-examples">
+<div class="kp-section-title">生活实例</div><ul>
+<li>人脸识别是弱AI</li>
+<li>语音助手是弱AI</li>
+<li>科幻电影中的机器人是强AI的想象</li>
+</ul></div>
+<div class="kp-section kp-fun-fact">
+<div class="kp-section-title">趣味知识</div>
+<p>有些科学家认为强AI可能永远不会实现，因为人类的智能太复杂了；也有科学家认为几十年内就能实现。你觉得呢？</p>
+</div>
+</div>
+<div class="kp-card" id="人工智能基础_3">
+<div class="kp-title">3. 机器学习初探</div>
+<div class="kp-content">
+<p>机器学习是人工智能中最重要的一种方法。简单来说，机器学习就是让计算机通过"看例子"来学习，而不是让人一条条地写规则。</p>
+<p>举个例子：如果我们要教计算机认识"猫"，有两种方法：</p>
+<p>方法一（传统编程）：写很多规则——"猫有尖耳朵""猫有胡须""猫有尾巴"……但这样很麻烦，而且不一定准，因为有的猫耳朵不尖，有的猫没尾巴。</p>
+<p>方法二（机器学习）：给计算机看几千张猫的照片，告诉它"这些都是猫"。计算机会自己找出猫的特征，以后看到新的照片，就能判断是不是猫了。</p>
+<p>机器学习有三种主要类型：</p>
+<p>1. 监督学习：就像老师教你认字。给计算机看很多带有"答案"的例子，比如标注了"猫"或"狗"的照片，让它学会分类。</p>
+<p>2. 无监督学习：就像自己整理玩具。给计算机一堆没有标注的数据，让它自己发现规律。比如把相似的新闻自动分组。</p>
+<p>3. 强化学习：就像训练小狗。计算机做对了就"奖励"，做错了就"惩罚"，通过不断试错来学习。AlphaGo就是这样学会下围棋的。</p>
+<p>机器学习的关键是"数据"。数据就像AI的"食物"，没有足够的数据，AI就学不好。这就是为什么现在AI越来越厉害——因为互联网上有大量的数据可以用来学习。</p>
+<p>当然，数据也要"好"。如果给AI看的都是错误的数据，它学到的也会是错的。所以，好的数据对机器学习非常重要。</p>
+</div>
+<div class="kp-section kp-key-points">
+<div class="kp-section-title">关键要点</div><ul>
+<li>机器学习让计算机通过“看例子”来学习</li>
+<li>三种类型：监督学习、无监督学习、强化学习</li>
+<li>数据是机器学习的“食物”</li>
+</ul></div>
+<div class="kp-section kp-examples">
+<div class="kp-section-title">生活实例</div><ul>
+<li>教计算机认猫（图像分类）</li>
+<li>推荐你喜欢的视频</li>
+<li>AlphaGo学下棋</li>
+</ul></div>
+<div class="kp-section kp-fun-fact">
+<div class="kp-section-title">趣味知识</div>
+<p>GPT等大语言模型“读”了互联网上几乎所有的文字，才学会了和人聊天！</p>
+</div>
+</div>
+<div class="kp-card" id="人工智能基础_4">
+<div class="kp-title">4. AI的常见应用场景</div>
+<div class="kp-content">
+<p>AI已经在很多领域发挥了重要作用，让我们来看看AI常见的应用场景。</p>
+<p>一、智能交通</p>
+<p>AI能帮助汽车自己导航，找到最快的路线。更厉害的是，AI还能驾驶汽车！自动驾驶汽车上有很多传感器和摄像头，AI通过它们"看"路、识别红绿灯和行人，然后决定怎么开车。虽然完全自动驾驶还在研究中，但很多汽车已经有了辅助驾驶功能。</p>
+<p>二、医疗健康</p>
+<p>AI能帮医生看X光片、CT片，有时候比医生看得还准！AI还能根据病人的症状推荐可能的疾病，帮助医生更快地做出诊断。有些AI还能研发新药，加速药物开发的过程。</p>
+<p>三、教育学习</p>
+<p>AI能根据每个学生的情况，推荐适合的学习内容。如果你数学好但英语弱，AI就会给你推荐更多英语练习。AI还能像老师一样回答你的问题，帮你批改作业。</p>
+<p>四、智能助手</p>
+<p>手机上的语音助手能帮你查天气、设闹钟、打电话。智能音箱能放音乐、讲故事、控制家里的灯和电器。这些都让生活更方便。</p>
+<p>五、创意创作</p>
+<p>AI现在也能画画、写文章、作曲了！你给AI描述一个场景，它就能画出来。你给AI一个主题，它就能写一篇短文。不过，AI的创作还离不开人的指导和创意。</p>
+<p>六、安全防护</p>
+<p>AI能识别网络上的不良信息，保护我们的网络安全。AI还能通过监控识别异常行为，预防危险事件。</p>
+<p>这些应用只是AI能力的冰山一角。随着技术发展，AI会在更多领域帮助我们。但同时，我们也要思考AI带来的问题，比如隐私保护、就业变化等，做到合理使用AI。</p>
+</div>
+<div class="kp-section kp-key-points">
+<div class="kp-section-title">关键要点</div><ul>
+<li>AI应用于交通、医疗、教育、助手、创作、安全等领域</li>
+<li>AI让交通更智能、医疗更精准、教育更个性化</li>
+<li>AI应用需要考虑隐私和伦理问题</li>
+</ul></div>
+<div class="kp-section kp-examples">
+<div class="kp-section-title">生活实例</div><ul>
+<li>自动驾驶汽车</li>
+<li>AI辅助医疗诊断</li>
+<li>智能学习推荐</li>
+<li>AI画画</li>
+</ul></div>
+<div class="kp-section kp-fun-fact">
+<div class="kp-section-title">趣味知识</div>
+<p>有些AI能通过分析你的表情，判断你是开心还是难过，准确率超过90%！</p>
+</div>
+</div>
+<h2 class="subject-title">编程基础</h2>
+<div class="kp-card" id="编程基础_1">
+<div class="kp-title">1. Python入门——第一行代码</div>
+<div class="kp-content">
+<p>Python是目前最受欢迎的编程语言之一，特别适合初学者学习。它的语法简单、清晰，读起来就像英文一样容易理解。</p>
+<p>为什么学Python？</p>
+<p>1. 简单易学：Python的代码读起来像英语，比其他编程语言更容易入门</p>
+<p>2. 功能强大：Python能做网站、游戏、数据分析、人工智能等</p>
+<p>3. 社区活跃：全世界有很多人在用Python，遇到问题很容易找到答案</p>
+<p>4. 应用广泛：Google、YouTube、Instagram等大公司都在用Python</p>
+<p>让我们来写第一行Python代码：</p>
+<pre><code>print("Hello, World!")</code></pre>
+<p>这行代码的作用是让计算机在屏幕上显示"Hello, World!"。print是一个"函数"，它的作用就是"打印"（显示）内容。引号里的内容就是要显示的文字。</p>
+<p>再来试试：</p>
+<pre><code>print("你好，我叫小明")
+print("我今年10岁")
+print("我喜欢编程")</code></pre>
+<p>运行后，计算机会依次显示这三行文字。</p>
+<p>你还可以用Python做计算：</p>
+<pre><code>print(1 + 1)    # 加法，显示2
+print(10 - 3)   # 减法，显示7
+print(4 * 5)    # 乘法，显示20
+print(20 / 4)   # 除法，显示5.0</code></pre>
+<p>注意：在Python中，乘号是*（星号），除号是/（斜杠），和数学里不太一样。</p>
+<p>#后面的内容是"注释"，就是给人看的说明，计算机不会执行。写注释是好习惯，能帮助自己和别人理解代码。</p>
+<p>学编程最重要的就是多练习！试着打开Python，输入这些代码，看看结果是不是和你想的一样。</p>
+</div>
+<div class="kp-section kp-key-points">
+<div class="kp-section-title">关键要点</div><ul>
+<li>Python简单易学、功能强大</li>
+<li>print()函数用于显示内容</li>
+<li>Python可以做数学计算</li>
+<li>#后面是注释</li>
+</ul></div>
+<div class="kp-section kp-examples">
+<div class="kp-section-title">生活实例</div><ul>
+<li>print('Hello, World!')</li>
+<li>print(1+1)显示2</li>
+<li>用print输出自我介绍</li>
+</ul></div>
+<div class="kp-section kp-fun-fact">
+<div class="kp-section-title">趣味知识</div>
+<p>Python的名字不是来自蟒蛇蛇，而是来自创始人喜欢的喜剧节目《Monty Python》！</p>
+</div>
+</div>
+<div class="kp-card" id="编程基础_2">
+<div class="kp-title">2. 变量与数据类型</div>
+<div class="kp-content">
+<p>在编程中，我们经常需要"记住"一些数据，比如学生的名字、年龄、成绩等。这时候就需要用到"变量"。</p>
+<p>变量就像一个有名字的盒子，你可以把数据放进去，以后用这个名字就能找到数据。</p>
+<p>在Python中创建变量很简单：</p>
+<pre><code>name = "小明"
+age = 10
+score = 95.5</code></pre>
+<p>这里，name是一个变量，里面存了"小明"；age存了10；score存了95.5。等号=的作用是"赋值"——把右边的数据放到左边的变量里。</p>
+<p>使用变量的时候，直接写变量名就行：</p>
+<pre><code>print(name)     # 显示：小明
+print(age)      # 显示：10
+print(score)    # 显示：95.5</code></pre>
+<p>Python中有几种常见的"数据类型"：</p>
+<p>1. 字符串（str）：用引号括起来的文字</p>
+<pre><code>   name = "小明"
+   greeting = "你好"</code></pre>
+<p>2. 整数（int）：没有小数点的数字</p>
+<pre><code>   age = 10
+   count = 5</code></pre>
+<p>3. 浮点数（float）：有小数点的数字</p>
+<pre><code>   height = 1.45
+   pi = 3.14</code></pre>
+<p>4. 布尔值（bool）：只有True（真）或False（假）</p>
+<pre><code>   is_student = True
+   is_adult = False</code></pre>
+<p>变量的名字有几条规则：</p>
+<p>- 只能用字母、数字、下划线</p>
+<p>- 不能以数字开头</p>
+<p>- 不能用Python的关键词（如print、if等）</p>
+<p>- 建议用有意义的名字，比如用name而不是n</p>
+<p>变量还可以重新赋值：</p>
+<pre><code>score = 80
+print(score)    # 显示80
+score = 95
+print(score)    # 显示95</code></pre>
+<p>变量是编程的基础，后面学的所有知识都离不开变量。多多练习使用变量，为学习更复杂的编程知识打好基础！</p>
+</div>
+<div class="kp-section kp-key-points">
+<div class="kp-section-title">关键要点</div><ul>
+<li>变量是存储数据的“盒子”</li>
+<li>常见数据类型：字符串、整数、浮点数、布尔值</li>
+<li>变量名要有意义，遵循命名规则</li>
+</ul></div>
+<div class="kp-section kp-examples">
+<div class="kp-section-title">生活实例</div><ul>
+<li>name='小明'存字符串</li>
+<li>age=10存整数</li>
+<li>height=1.45存浮点数</li>
+</ul></div>
+<div class="kp-section kp-fun-fact">
+<div class="kp-section-title">趣味知识</div>
+<p>在Python中，你不需要提前告诉计算机变量的类型，Python会自动识别！这在编程中叫“动态类型”。</p>
+</div>
+</div>
+<div class="kp-card" id="编程基础_3">
+<div class="kp-title">3. 条件判断——让程序做选择</div>
+<div class="kp-content">
+<p>在生活中，我们经常需要做选择："如果下雨，就带伞；如果不下雨，就不带伞。"在编程中，我们也可以让计算机做选择，这就是"条件判断"。</p>
+<p>Python中用if语句来做条件判断：</p>
+<pre><code>age = 10
+if age &gt;= 7:
+    print("你可以上小学了")</code></pre>
+<p>这段代码的意思是：如果age的值大于或等于7，就显示"你可以上小学了"。</p>
+<p>if语句的基本格式：</p>
+<pre><code>if 条件:
+    要做的事情</code></pre>
+<p>注意：条件后面要有冒号（:），下面的代码要缩进（往右移4个空格）。</p>
+<p>有时候我们还需要"否则"的情况：</p>
+<pre><code>weather = "下雨"
+if weather == "下雨":
+    print("带伞出门")
+else:
+    print("不用带伞")</code></pre>
+<p>else表示"否则"——如果条件不成立，就执行else下面的代码。</p>
+<p>还有更复杂的情况，用elif（else if的缩写）：</p>
+<pre><code>score = 85
+if score &gt;= 90:
+    print("优秀")
+elif score &gt;= 80:
+    print("良好")
+elif score &gt;= 60:
+    print("及格")
+else:
+    print("需要努力")</code></pre>
+<p>这段代码会根据分数输出不同的评价。elif可以有很多个，程序会从上到下依次检查，找到第一个满足的条件就执行。</p>
+<p>比较运算符：</p>
+<p>- == 等于（注意是两个等号，一个等号是赋值）</p>
+<p>- != 不等于</p>
+<p>- &gt; 大于</p>
+<p>- &lt; 小于</p>
+<p>- &gt;= 大于或等于</p>
+<p>- &lt;= 小于或等于</p>
+<p>还可以用and（并且）和or（或者）组合多个条件：</p>
+<pre><code>age = 10
+height = 1.4
+if age &gt;= 7 and height &gt;= 1.2:
+    print("可以坐过山车")</code></pre>
+<p>条件判断让程序变得"聪明"了，能根据不同情况做不同的事情。这是编程中非常重要的概念！</p>
+</div>
+<div class="kp-section kp-key-points">
+<div class="kp-section-title">关键要点</div><ul>
+<li>if语句让程序根据条件做选择</li>
+<li>if-else处理两种情况</li>
+<li>elif处理多种情况</li>
+<li>比较运算符：==、!=、&gt;、&lt;、&gt;=、&lt;=</li>
+</ul></div>
+<div class="kp-section kp-examples">
+<div class="kp-section-title">生活实例</div><ul>
+<li>根据天气决定是否带伞</li>
+<li>根据分数给评价</li>
+<li>判断能否坐过山车</li>
+</ul></div>
+<div class="kp-section kp-fun-fact">
+<div class="kp-section-title">趣味知识</div>
+<p>Python中的缩进（空格）是有意义的！不像其他语言用花括号{}，Python用缩进来表示代码块，这让代码更整洁。</p>
+</div>
+</div>
+<div class="kp-card" id="编程基础_4">
+<div class="kp-title">4. 循环——让程序重复做事</div>
+<div class="kp-content">
+<p>如果我们让计算机打印"你好"100次，难道要写100行print("你好")吗？当然不用！我们可以用"循环"来让程序重复做同样的事情。</p>
+<p>Python中有两种常用的循环：for循环和while循环。</p>
+<p>一、for循环</p>
+<p>for循环适合"已知重复次数"的情况：</p>
+<pre><code>for i in range(5):
+    print("你好")</code></pre>
+<p>这段代码会打印5次"你好"。range(5)生成0到4的数字序列，循环执行5次。i是循环变量，每次循环时i的值会变化：0、1、2、3、4。</p>
+<p>我们还可以利用i的值：</p>
+<pre><code>for i in range(1, 6):
+    print(i)</code></pre>
+<p>这会显示1、2、3、4、5（range(1,6)表示从1到5，不包含6）。</p>
+<p>range还可以设置步长：</p>
+<pre><code>for i in range(0, 10, 2):
+    print(i)</code></pre>
+<p>这会显示0、2、4、6、8（每次加2）。</p>
+<p>二、while循环</p>
+<p>while循环适合"不知道重复多少次，但知道什么时候停"的情况：</p>
+<pre><code>count = 0
+while count &lt; 5:
+    print("第" + str(count) + "次")
+    count = count + 1</code></pre>
+<p>这段代码会重复执行，直到count不再小于5。每次循环，count都会加1。</p>
+<p>while循环的格式：</p>
+<pre><code>while 条件:
+    要重复做的事情</code></pre>
+<p>只要条件成立，就会一直重复执行。要注意：循环体里一定要有改变条件的操作，否则会变成"死循环"——永远停不下来！</p>
+<p>三、break和continue</p>
+<p>有时候我们需要提前结束循环：</p>
+<pre><code>for i in range(10):
+    if i == 5:
+        break    # 遇到5就跳出循环
+    print(i)</code></pre>
+<p>这会显示0、1、2、3、4，遇到5就停了。</p>
+<pre><code>for i in range(5):
+    if i == 2:
+        continue    # 跳过2
+    print(i)</code></pre>
+<p>这会显示0、1、3、4，跳过了2。</p>
+<p>循环是编程中非常重要的概念，能让程序自动重复做很多事情，大大提高效率。试着用循环画出星星图案、输出九九乘法表，你会发现编程的乐趣！</p>
+</div>
+<div class="kp-section kp-key-points">
+<div class="kp-section-title">关键要点</div><ul>
+<li>for循环适合已知次数的重复</li>
+<li>while循环适合未知次数的重复</li>
+<li>break跳出循环，continue跳过当前轮次</li>
+<li>要注意避免死循环</li>
+</ul></div>
+<div class="kp-section kp-examples">
+<div class="kp-section-title">生活实例</div><ul>
+<li>打印5次你好</li>
+<li>输出1到10的数字</li>
+<li>九九乘法表</li>
+</ul></div>
+<div class="kp-section kp-fun-fact">
+<div class="kp-section-title">趣味知识</div>
+<p>如果程序不小心写了死循环，可以按Ctrl+C来强制停止程序运行！</p>
+</div>
+</div>
+
+<footer>
+  <p>K12 AI与编程知识库 | 小学高年级 | 人工智能与编程学习</p>
+  <p>知识点共8个 | 学科2个</p>
+</footer>
+</body>
+</html>

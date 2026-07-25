@@ -1,0 +1,212 @@
+[
+  {
+    "id": "ms-1",
+    "title": "实现冒泡排序",
+    "description": "使用冒泡排序算法对列表进行升序排序",
+    "grade_level": "middle_school",
+    "difficulty": 3,
+    "category": "算法",
+    "code_template": "def bubble_sort(arr):\n    # 在这里实现你的代码\n    pass\n\nnums = [64, 34, 25, 12, 22, 11, 90]\nprint(bubble_sort(nums))",
+    "test_cases": [
+      {
+        "input": "",
+        "expected": "[11, 12, 22, 25, 34, 64, 90]",
+        "hidden": false
+      }
+    ],
+    "hints": [
+      "冒泡排序通过重复交换相邻元素来排序",
+      "每一轮都会将最大的元素\"冒泡\"到最后",
+      "外层循环控制排序轮数"
+    ]
+  },
+  {
+    "id": "ms-2",
+    "title": "计算圆的面积",
+    "description": "根据半径计算圆的面积，使用π=3.14159",
+    "grade_level": "middle_school",
+    "difficulty": 1,
+    "category": "函数",
+    "code_template": "import math\n\ndef circle_area(radius):\n    # 在这里实现你的代码\n    pass\n\nprint(circle_area(5))",
+    "test_cases": [
+      {
+        "input": "",
+        "expected": "78.53981633974483",
+        "hidden": false
+      }
+    ],
+    "hints": [
+      "圆的面积公式是π×r²",
+      "使用math.pi获取精确的π值",
+      "使用**表示幂运算"
+    ]
+  },
+  {
+    "id": "ms-3",
+    "title": "判断质数",
+    "description": "编写一个函数判断一个数是否为质数",
+    "grade_level": "middle_school",
+    "difficulty": 2,
+    "category": "函数",
+    "code_template": "def is_prime(n):\n    # 在这里实现你的代码\n    pass\n\nprint(is_prime(17))",
+    "test_cases": [
+      {
+        "input": "",
+        "expected": "True",
+        "hidden": false
+      }
+    ],
+    "hints": [
+      "质数是大于1且只能被1和自身整除的数",
+      "只需要检查到√n即可",
+      "使用int(n**0.5)+1作为循环上限"
+    ]
+  },
+  {
+    "id": "ms-4",
+    "title": "反转字符串",
+    "description": "编写一个函数反转输入的字符串",
+    "grade_level": "middle_school",
+    "difficulty": 1,
+    "category": "字符串",
+    "code_template": "def reverse_string(s):\n    # 在这里实现你的代码\n    pass\n\nprint(reverse_string('hello'))",
+    "test_cases": [
+      {
+        "input": "",
+        "expected": "olleh",
+        "hidden": false
+      }
+    ],
+    "hints": [
+      "Python中字符串可以使用切片操作",
+      "s[::-1]表示从后往前取所有字符",
+      "也可以用循环逐个取字符"
+    ]
+  },
+  {
+    "id": "ms-5",
+    "title": "列表去重",
+    "description": "编写一个函数去除列表中的重复元素，保持顺序",
+    "grade_level": "middle_school",
+    "difficulty": 2,
+    "category": "列表",
+    "code_template": "def remove_duplicates(lst):\n    # 在这里实现你的代码\n    pass\n\nnums = [1, 2, 2, 3, 3, 3, 4, 5]\nprint(remove_duplicates(nums))",
+    "test_cases": [
+      {
+        "input": "",
+        "expected": "[1, 2, 3, 4, 5]",
+        "hidden": false
+      }
+    ],
+    "hints": [
+      "使用集合来记录已经见过的元素",
+      "遍历列表，只添加没见过的元素",
+      "集合的查询速度很快"
+    ]
+  },
+  {
+    "id": "ms-6",
+    "title": "斐波那契数列",
+    "description": "编写函数生成斐波那契数列的前n项（n=10）并以列表打印。斐波那契数列：前两项为0和1，之后每一项等于前两项之和",
+    "grade_level": "middle_school",
+    "difficulty": 2,
+    "category": "函数",
+    "code_template": "def fibonacci(n):\n    # 在这里实现你的代码\n    pass\n\nprint(fibonacci(10))",
+    "test_cases": [
+      {
+        "input": "",
+        "expected": "[0, 1, 1, 2, 3, 5, 8, 13, 21, 34]",
+        "hidden": false
+      }
+    ],
+    "hints": [
+      "前两项是0和1",
+      "每次用a, b = b, a + b同时更新",
+      "把a加入结果列表"
+    ]
+  },
+  {
+    "id": "ms-7",
+    "title": "统计元音字母",
+    "description": "编写函数统计字符串中元音字母（a、e、i、o、u，不区分大小写）的个数，统计'Hello World'",
+    "grade_level": "middle_school",
+    "difficulty": 2,
+    "category": "字符串",
+    "code_template": "def count_vowels(s):\n    # 在这里实现你的代码\n    pass\n\nprint(count_vowels('Hello World'))",
+    "test_cases": [
+      {
+        "input": "",
+        "expected": "3",
+        "hidden": false
+      }
+    ],
+    "hints": [
+      "元音字母是a、e、i、o、u",
+      "用lower()统一成小写再判断",
+      "ch in vowels判断字符是否属于元音"
+    ]
+  },
+  {
+    "id": "ms-8",
+    "title": "找出列表最大值",
+    "description": "编写函数找出列表中的最大值（不使用max函数），查找[3, 9, 1, 7, 5]",
+    "grade_level": "middle_school",
+    "difficulty": 2,
+    "category": "列表",
+    "code_template": "def find_max(lst):\n    # 在这里实现你的代码\n    pass\n\nprint(find_max([3, 9, 1, 7, 5]))",
+    "test_cases": [
+      {
+        "input": "",
+        "expected": "9",
+        "hidden": false
+      }
+    ],
+    "hints": [
+      "先假设第一个元素是最大的",
+      "遍历其余元素逐个比较",
+      "遇到更大的就更新最大值"
+    ]
+  },
+  {
+    "id": "ms-9",
+    "title": "计算平均值",
+    "description": "编写函数计算一组数字的平均值，计算[80, 90, 70, 100]",
+    "grade_level": "middle_school",
+    "difficulty": 1,
+    "category": "函数",
+    "code_template": "def average(nums):\n    # 在这里实现你的代码\n    pass\n\nprint(average([80, 90, 70, 100]))",
+    "test_cases": [
+      {
+        "input": "",
+        "expected": "85.0",
+        "hidden": false
+      }
+    ],
+    "hints": [
+      "平均值等于总和除以个数",
+      "用sum()求和",
+      "用len()求元素个数"
+    ]
+  },
+  {
+    "id": "ms-10",
+    "title": "判断回文串",
+    "description": "编写函数判断字符串是否为回文（正读和反读相同，忽略大小写），判断'level'",
+    "grade_level": "middle_school",
+    "difficulty": 2,
+    "category": "字符串",
+    "code_template": "def is_palindrome(s):\n    # 在这里实现你的代码\n    pass\n\nprint(is_palindrome('level'))",
+    "test_cases": [
+      {
+        "input": "",
+        "expected": "True",
+        "hidden": false
+      }
+    ],
+    "hints": [
+      "回文是正反读都一样的字符串",
+      "用lower()统一大小写",
+      "s[::-1]可以把字符串反转"
+    ]
+  }
+]

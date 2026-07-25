@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K12 AI与编程知识库 - 高中</title>
+<style>
+:root {
+  --bg: #f8f9fc;
+  --surface: #ffffff;
+  --surface2: #f0f2f8;
+  --border: #e0e3eb;
+  --text: #1a1a2e;
+  --text-dim: #5a6378;
+  --accent: #1a56db;
+  --accent2: #2d7d32;
+  --orange: #e65100;
+  --cyan: #00697a;
+  --purple: #6a1b9a;
+  --pink: #ad1457;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, 'Segoe UI', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  line-height: 1.8;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px 60px;
+}
+.hero {
+  text-align: center;
+  padding: 60px 20px 40px;
+  background: linear-gradient(135deg, #e3f0ff, #f0e3ff);
+  border-radius: 16px;
+  margin: 20px 0;
+}
+.hero h1 {
+  font-size: 2rem;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+.hero .meta {
+  color: var(--text-dim);
+  font-size: 1rem;
+  margin: 4px 0;
+}
+.hero .badges {
+  margin-top: 16px;
+}
+.badge {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin: 0 4px;
+}
+.badge-blue { background: #e3f0ff; color: var(--accent); }
+.badge-green { background: #e8f5e9; color: var(--accent2); }
+.badge-orange { background: #fff3e0; color: var(--orange); }
+.section-desc {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin: 20px 0;
+  color: var(--text-dim);
+  font-size: 0.95rem;
+}
+h2.subject-title {
+  font-size: 1.5rem;
+  margin: 40px 0 20px;
+  padding: 12px 20px;
+  background: linear-gradient(135deg, var(--accent), var(--cyan));
+  color: white;
+  border-radius: 10px;
+}
+.kp-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px 28px;
+  margin: 20px 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  transition: box-shadow 0.2s;
+}
+.kp-card:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+}
+.kp-title {
+  font-size: 1.25rem;
+  color: var(--accent2);
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--border);
+}
+.kp-content {
+  color: var(--text);
+  font-size: 0.95rem;
+  line-height: 1.9;
+}
+.kp-content p {
+  margin: 8px 0;
+}
+.kp-content pre {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  overflow-x: auto;
+  margin: 12px 0;
+}
+.kp-content code {
+  font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+  font-size: 0.85rem;
+  color: #c678dd;
+}
+.kp-content pre code {
+  color: #333;
+}
+.kp-section {
+  margin: 16px 0;
+  padding: 12px 16px;
+  border-radius: 8px;
+}
+.kp-key-points {
+  background: #fff8e1;
+  border-left: 4px solid var(--orange);
+}
+.kp-examples {
+  background: #e0f7fa;
+  border-left: 4px solid var(--cyan);
+}
+.kp-fun-fact {
+  background: #f3e5f5;
+  border-left: 4px solid var(--purple);
+}
+.kp-section-title {
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+}
+.kp-key-points .kp-section-title { color: var(--orange); }
+.kp-examples .kp-section-title { color: var(--cyan); }
+.kp-fun-fact .kp-section-title { color: var(--purple); }
+.kp-section ul {
+  list-style: none;
+  padding-left: 8px;
+}
+.kp-section li {
+  padding: 3px 0;
+  font-size: 0.9rem;
+}
+.kp-section li::before {
+  content: "• ";
+  font-weight: bold;
+}
+.kp-key-points li::before { color: var(--orange); }
+.kp-examples li::before { color: var(--cyan); }
+.toc {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin: 20px 0;
+}
+.toc h3 {
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+.toc ul {
+  list-style: none;
+  padding-left: 0;
+}
+.toc li {
+  padding: 4px 0;
+  font-size: 0.9rem;
+}
+.toc a {
+  color: var(--text-dim);
+  text-decoration: none;
+}
+.toc a:hover { color: var(--accent); }
+footer {
+  text-align: center;
+  padding: 30px 0;
+  color: var(--text-dim);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--border);
+  margin-top: 40px;
+}
+@media print {
+  .kp-card { break-inside: avoid; }
+  body { max-width: none; }
+}
+</style>
+</head>
+<body>
+
+
+<div class="hero">
+  <h1>K12 AI与编程知识库</h1>
+  <div class="meta">高中（10-12年级）</div>
+  <div class="meta">适用年龄：15-18岁</div>
+  <div class="badges">
+    <span class="badge badge-blue">人工智能</span>
+    <span class="badge badge-green">编程</span>
+    <span class="badge badge-orange">高中</span>
+  </div>
+</div>
+
+
+<div class="section-desc">本知识库面向高中学生，深入讲解人工智能前沿技术（深度学习原理、神经网络架构、大语言模型、AI前沿应用）及高级编程知识（面向对象编程、数据结构、算法设计、递归与排序）。内容注重原理理解和工程实践，为学生的大学学习和职业发展打下坚实基础。</div>
+
+<div class="toc"><h3>目录</h3><ul>
+<li><strong>人工智能前沿</strong><ul>
+<li><a href="#人工智能前沿_1">1. 深度学习原理——从神经元到深度网络</a></li>
+<li><a href="#人工智能前沿_2">2. 神经网络架构——CNN、RNN与Transformer</a></li>
+<li><a href="#人工智能前沿_3">3. 大语言模型（LLM）——从GPT到ChatGPT</a></li>
+<li><a href="#人工智能前沿_4">4. AI前沿应用与未来展望</a></li>
+<li><a href="#人工智能前沿_5">5. AI与社会——机遇、挑战与责任</a></li>
+</ul></li>
+<li><strong>编程进阶</strong><ul>
+<li><a href="#编程进阶_1">1. 面向对象编程（OOP）</a></li>
+<li><a href="#编程进阶_2">2. 数据结构进阶——栈、队列、树、图</a></li>
+<li><a href="#编程进阶_3">3. 算法设计——递归、分治与动态规划</a></li>
+<li><a href="#编程进阶_4">4. 项目实践——从想法到实现</a></li>
+</ul></li>
+</ul></div>
+<h2 class="subject-title">人工智能前沿</h2>
+<div class="kp-card" id="人工智能前沿_1">
+<div class="kp-title">1. 深度学习原理——从神经元到深度网络</div>
+<div class="kp-content">
+<p>深度学习是当今AI革命的核心技术。要理解深度学习，我们需要从最基本的神经元开始，逐步理解深层神经网络的工作原理。</p>
+<p>一、人工神经元</p>
+<p>人工神经元（感知器）是神经网络的基本单元，它模拟生物神经元的工作方式。一个神经元接收多个输入，每个输入乘以一个权重，加起来后再加上一个偏置，最后通过激活函数处理，得到输出。</p>
+<p>数学表示：y = f(w₁x₁ + w₂x₂ + ... + wₙxₙ + b)</p>
+<p>其中：x是输入，w是权重，b是偏置，f是激活函数，y是输出。</p>
+<p>权重表示每个输入的重要性，偏置调整激活的难易程度，激活函数引入非线性。</p>
+<p>二、激活函数</p>
+<p>激活函数是神经网络能学习复杂模式的关键。没有激活函数，无论多深的网络都只能做线性变换。</p>
+<p>常见激活函数：</p>
+<p>1. Sigmoid：将输出压缩到0-1之间</p>
+<p>f(x) = 1 / (1 + e^(-x))</p>
+<p>优点：输出在0-1之间，适合概率输出</p>
+<p>缺点：梯度消失问题，容易饱和</p>
+<p>2. ReLU（修正线性单元）：最常用的激活函数</p>
+<p>f(x) = max(0, x)</p>
+<p>优点：计算简单，缓解梯度消失</p>
+<p>缺点：负数区域梯度为0（死亡ReLU）</p>
+<p>3. Tanh：将输出压缩到-1到1之间</p>
+<p>f(x) = (e^x - e^(-x)) / (e^x + e^(-x))</p>
+<p>三、前向传播与反向传播</p>
+<p>前向传播：数据从输入层经过隐藏层到达输出层的过程。每一层的计算结果作为下一层的输入。</p>
+<p>反向传播：训练神经网络的核心算法。它通过链式法则计算损失函数对每个参数的梯度，然后更新参数使损失减小。</p>
+<p>过程：</p>
+<p>1. 前向传播：计算预测值</p>
+<p>2. 计算损失：用损失函数衡量预测值和真实值的差距</p>
+<p>3. 反向传播：计算各参数的梯度</p>
+<p>4. 参数更新：用梯度下降法更新参数</p>
+<p>四、损失函数</p>
+<p>损失函数衡量模型预测和真实值之间的差距：</p>
+<p>- 均方误差（MSE）：用于回归问题</p>
+<p>L = (1/n) * Σ(y_pred - y_true)²</p>
+<p>- 交叉熵损失：用于分类问题</p>
+<p>L = -Σ(y_true * log(y_pred))</p>
+<p>五、优化算法</p>
+<p>梯度下降法：沿梯度的反方向更新参数</p>
+<p>θ = θ - α * ∂L/∂θ</p>
+<p>其中α是学习率，决定每次更新的步长。</p>
+<p>优化算法的改进：</p>
+<p>- SGD（随机梯度下降）：每次用一个样本更新</p>
+<p>- Mini-batch SGD：每次用一小批样本更新（最常用）</p>
+<p>- Adam：自适应学习率，目前最流行的优化器</p>
+<p>- Momentum：加入动量，加速收敛</p>
+<p>六、训练技巧</p>
+<p>- 学习率调度：训练过程中调整学习率</p>
+<p>- 正则化（L1/L2）：防止过拟合</p>
+<p>- Dropout：随机丢弃一些神经元，防止过拟合</p>
+<p>- Batch Normalization：归一化每层输入，加速训练</p>
+<p>- 数据增强：通过翻转、旋转等方式扩充数据</p>
+<p>理解深度学习的原理，有助于在实际应用中选择合适的模型结构和训练策略。</p>
+</div>
+<div class="kp-section kp-key-points">
+<div class="kp-section-title">关键要点</div><ul>
+<li>神经元接收加权输入，经激活函数处理输出</li>
+<li>激活函数引入非线性，是深度学习的关键</li>
+<li>前向传播计算预测，反向传播更新参数</li>
+<li>梯度下降法是核心优化算法</li>
+</ul></div>
+<div class="kp-section kp-examples">
+<div class="kp-section-title">生活实例</div><ul>
+<li>Sigmoid用于二分类输出</li>
+<li>ReLU用于隐藏层</li>
+<li>Adam优化器自动调整学习率</li>
+</ul></div>
+<div class="kp-section kp-fun-fact">
+<div class="kp-section-title">趣味知识</div>
+<p>反向传播算法早在1986年就被提出了，但直到2012年AlexNet在ImageNet比赛中大获成功，深度学习才真正爆发！</p>
+</div>
+</div>
+<div class="kp-card" id="人工智能前沿_2">
+<div class="kp-title">2. 神经网络架构——CNN、RNN与Transformer</div>
+<div class="kp-content">
+<p>不同的任务需要不同的神经网络架构。让我们深入了解三种最重要的架构。</p>
+<p>一、卷积神经网络（CNN）</p>
+<p>CNN是处理图像的利器。它的核心思想是通过"卷积"操作来提取图像的局部特征。</p>
+<p>CNN的主要组件：</p>
+<p>1. 卷积层：用卷积核（filter）扫描图像，提取特征。不同的卷积核可以检测边缘、纹理、形状等。浅层卷积核检测简单特征（如边缘），深层卷积核检测复杂特征（如人脸）。</p>
+<p>2. 池化层：缩小特征图的尺寸，减少计算量，同时保留重要信息。最常用的是最大池化（取局部区域的最大值）。</p>
+<p>3. 全连接层：将特征展平后做分类。</p>
+<p>4. Softmax：将输出转换为概率分布。</p>
+<p>经典CNN架构发展：</p>
+<p>- LeNet（1998）：最早的CNN，识别手写数字</p>
+<p>- AlexNet（2012）：引爆深度学习浪潮</p>
+<p>- VGG（2014）：更深的网络</p>
+<p>- ResNet（2015）：引入残差连接，解决深层网络训练困难</p>
+<p>- EfficientNet（2019）：在效率和精度间取得平衡</p>
+<p>二、循环神经网络（RNN）</p>
+<p>RNN适合处理序列数据，如文本、语音、时间序列。它的特点是"有记忆"——当前时刻的输出不仅取决于当前输入，还取决于之前的状态。</p>
+<p>RNN的问题：梯度消失/爆炸，难以记住长期依赖。</p>
+<p>改进：</p>
+<p>- LSTM（长短期记忆网络）：通过门控机制（遗忘门、输入门、输出门）控制信息的流动，能记住长期信息。</p>
+<p>- GRU（门控循环单元）：LSTM的简化版，参数更少，效果接近。</p>
+<p>RNN的应用：语音识别、机器翻译、文本生成、时间序列预测。</p>
+<p>三、Transformer</p>
+<p>Transformer是2017年提出的革命性架构，它完全抛弃了循环结构，仅用"注意力机制"来处理序列。</p>
+<p>注意力机制的核心思想：在处理每个词时，"关注"句子中所有其他词，根据相关性分配不同的权重。</p>
+<p>Transformer的优势：</p>
+<p>1. 并行计算：不像RNN需要逐步处理，可以并行处理整个序列</p>
+<p>2. 长距离依赖：注意力机制可以直接关注任意距离的词</p>
+<p>3. 可扩展性：模型可以做得非常大</p>
+<p>Transformer的应用：</p>
+<p>- 大语言模型：GPT、BERT、T5</p>
+<p>- 机器翻译：Google翻译</p>
+<p>- 图像处理：Vision Transformer（ViT）</p>
+<p>- 多模态：CLIP（图文结合）</p>
+<p>四、架构选择指南</p>
+<p>- 图像分类/检测 → CNN或ViT</p>
+<p>- 文本分类 → BERT</p>
+<p>- 文本生成 → GPT</p>
+<p>- 序列预测 → LSTM/GRU</p>
+<p>- 机器翻译 → Transformer</p>
+<p>- 多模态任务 → CLIP等多模态模型</p>
+<p>选择架构时要考虑任务特点、数据量、计算资源等因素。</p>
+</div>
+<div class="kp-section kp-key-points">
+<div class="kp-section-title">关键要点</div><ul>
+<li>CNN通过卷积提取图像特征，适合视觉任务</li>
+<li>RNN有记忆功能，适合序列数据</li>
+<li>Transformer用注意力机制，是大模型的基础</li>
+<li>不同任务选择不同架构</li>
+</ul></div>
+<div class="kp-section kp-examples">
+<div class="kp-section-title">生活实例</div><ul>
+<li>ResNet用于图像分类</li>
+<li>LSTM用于语音识别</li>
+<li>GPT用于文本生成</li>
+</ul></div>
+<div class="kp-section kp-fun-fact">
+<div class="kp-section-title">趣味知识</div>
+<p>Transformer论文的标题是《Attention Is All You Need》（你只需要注意力），这篇论文改变了整个AI领域的方向！</p>
+</div>
+</div>
+<div class="kp-card" id="人工智能前沿_3">
+<div class="kp-title">3. 大语言模型（LLM）——从GPT到ChatGPT</div>
+<div class="kp-content">
+<p>大语言模型是近年来AI领域最重大的突破。ChatGPT的出现让全世界看到了AI的潜力，也开启了大模型时代。</p>
+<p>一、什么是大语言模型</p>
+<p>大语言模型（Large Language Model，LLM）是一种基于Transformer架构的深度学习模型，通过"阅读"海量文本数据来学习语言规律，能够理解和生成人类语言。</p>
+<p>"大"体现在三个方面：</p>
+<p>- 参数量大：从数亿到数千亿参数</p>
+<p>- 训练数据大：数万亿个词的文本</p>
+<p>- 计算量大：需要数千个GPU训练数月</p>
+<p>二、LLM的训练过程</p>
+<p>1. 预训练（Pre-training）</p>
+<p>在海量文本上进行无监督学习，目标是"预测下一个词"。通过这个简单但有效的任务，模型学会了语法、知识、推理等能力。</p>
+<p>2. 指令微调（Instruction Tuning）</p>
+<p>用人类编写的问答对来微调模型，让它学会按照指令回答问题。</p>
+<p>3. 人类反馈强化学习（RLHF）</p>
+<p>让人类对模型的回答进行评分，用强化学习来优化模型，使其回答更符合人类偏好（如有用、无害、诚实）。</p>
+<p>三、著名的大语言模型</p>
+<p>- GPT系列（OpenAI）：GPT-3、GPT-3.5、GPT-4</p>
+<p>- BERT（Google）：专注于理解任务</p>
+<p>- LLaMA（Meta）：开源大模型</p>
+<p>- Claude（Anthropic）：注重安全的AI助手</p>
+<p>- 文心一言（百度）、通义千问（阿里）、智谱GLM等国产大模型</p>
+<p>四、LLM的能力</p>
+<p>1. 文本理解：阅读理解、情感分析、文本分类</p>
+<p>2. 文本生成：写文章、写代码、写诗、写邮件</p>
+<p>3. 知识问答：回答各领域的问题</p>
+<p>4. 代码能力：编写、调试、解释代码</p>
+<p>5. 推理能力：数学推理、逻辑推理</p>
+<p>6. 多语言能力：翻译、跨语言理解</p>
+<p>7. 多模态能力：理解图片、生成图片（GPT-4V等）</p>
+<p>五、LLM的局限性</p>
+<p>1. 幻觉（Hallucination）：模型会"一本正经地胡说八道"，生成看似合理但实际错误的内容。</p>
+<p>2. 知识截止：模型的知识有截止日期，不知道最新信息。</p>
+<p>3. 推理能力有限：复杂的多步推理仍会出错。</p>
+<p>4. 偏见：训练数据中的偏见会被模型学到。</p>
+<p>5. 成本高：训练和推理都需要大量计算资源。</p>
+<p>六、提示工程（Prompt Engineering）</p>
+<p>提示工程是指设计合适的提示来获得更好的模型回答。好的提示应该：</p>
+<p>- 清晰明确：明确说明任务要求</p>
+<p>- 提供上下文：给模型足够的背景信息</p>
+<p>- 给出示例：用例子说明期望的输出格式</p>
+<p>- 分步引导：将复杂任务分解为步骤</p>
+<p>大语言模型正在深刻改变我们与计算机交互的方式，理解其原理和局限对于有效使用和未来发展都至关重要。</p>
+</div>
+<div class="kp-section kp-key-points">
+<div class="kp-section-title">关键要点</div><ul>
+<li>LLM通过预训练+指令微调+RLHF训练</li>
+<li>GPT系列是代表性大语言模型</li>
+<li>LLM有幻觉、知识截止等局限性</li>
+<li>提示工程是有效使用LLM的关键技能</li>
+</ul></div>
+<div class="kp-section kp-examples">
+<div class="kp-section-title">生活实例</div><ul>
+<li>ChatGPT对话</li>
+<li>GPT-4写代码</li>
+<li>文心一言回答问题</li>
+</ul></div>
+<div class="kp-section kp-fun-fact">
+<div class="kp-section-title">趣味知识</div>
+<p>GPT-4的训练消耗的电量相当于约120个美国家庭一年的用电量！这也引发了人们对AI能耗的讨论。</p>
+</div>
+</div>
+<div class="kp-card" id="人工智能前沿_4">
+<div class="kp-title">4. AI前沿应用与未来展望</div>
+<div class="kp-content">
+<p>AI技术正在快速发展，不断涌现新的前沿应用。让我们了解当前最热门的AI应用方向和未来趋势。</p>
+<p>一、生成式AI</p>
+<p>生成式AI是当前最热门的方向，它能创造新的内容：</p>
+<p>1. AI绘画：DALL-E、Midjourney、Stable Diffusion等可以根据文字描述生成图片。背后的技术是扩散模型（Diffusion Model）。</p>
+<p>2. AI视频：Sora等模型可以根据文字生成视频，这需要同时理解文字和视频的时空关系。</p>
+<p>3. AI音乐：AI可以作曲、生成人声，甚至模拟特定歌手的声音。</p>
+<p>4. AI编程：GitHub Copilot、ChatGPT等可以辅助编程，自动生成代码。</p>
+<p>5. AI写作：AI可以写文章、写邮件、写报告，辅助内容创作。</p>
+<p>二、AI for Science</p>
+<p>AI正在加速科学研究：</p>
+<p>1. AlphaFold：Google DeepMind开发的AI，能预测蛋白质的三维结构，解决了生物学50年的难题。</p>
+<p>2. AI药物发现：AI可以快速筛选化合物，预测药物效果，大幅加速新药研发。</p>
+<p>3. 材料科学：AI帮助发现新材料，如更好的电池材料、超导材料。</p>
+<p>4. 气候建模：AI帮助更准确地预测气候变化。</p>
+<p>三、自动驾驶</p>
+<p>自动驾驶是AI最重要的应用之一：</p>
+<p>- 感知层：用摄像头、雷达、激光雷达感知环境</p>
+<p>- 决策层：AI决定加速、刹车、转向</p>
+<p>- 规划层：规划行驶路线</p>
+<p>自动驾驶等级（L0-L5）：</p>
+<p>- L0：无自动化</p>
+<p>- L1-L2：辅助驾驶（目前大多数汽车）</p>
+<p>- L3：有条件自动驾驶</p>
+<p>- L4：高度自动驾驶</p>
+<p>- L5：完全自动驾驶（未来目标）</p>
+<p>四、具身智能（Embodied AI）</p>
+<p>具身智能是指AI与机器人的结合，让AI有了"身体"，能在物理世界中行动：</p>
+<p>- 人形机器人：如特斯拉Optimus、波士顿动力Atlas</p>
+<p>- 服务机器人：送餐、清洁、护理</p>
+<p>- 工业机器人：更灵活的制造机器人</p>
+<p>五、AI的未来趋势</p>
+<p>1. 多模态AI：能同时处理文字、图片、音频、视频的AI</p>
+<p>2. AI Agent：能自主完成复杂任务的AI助手</p>
+<p>3. 端侧AI：在手机等设备上运行的AI，保护隐私、降低延迟</p>
+<p>4. AGI研究：向通用人工智能迈进</p>
+<p>5. AI安全与对齐：确保AI的行为符合人类价值观</p>
+<p>六、AI对社会的影响</p>
+<p>正面影响：</p>
+<p>- 提高生产效率</p>
+<p>- 加速科学发现</p>
+<p>- 改善医疗教育</p>
+<p>- 创造新就业机会</p>
+<p>挑战：</p>
+<p>- 就业结构变化</p>
+<p>- 隐私和安全问题</p>
+<p>- 数字鸿沟</p>
+<p>- AI治理和监管</p>
+<p>作为高中生，了解AI的前沿发展，不仅能拓宽视野，还能帮助你规划未来的学习和职业方向。AI时代需要的不只是技术人才，还需要懂AI的各行各业的人才。</p>
+</div>
+<div class="kp-section kp-key-points">
+<div class="kp-section-title">关键要点</div><ul>
+<li>生成式AI能创造文本、图片、视频、音乐、代码</li>
+<li>AI for Science加速科学研究</li>
+<li>自动驾驶分L0-L5等级</li>
+<li>未来趋势：多模态、AI Agent、具身智能、AGI</li>
+</ul></div>
+<div class="kp-section kp-examples">
+<div class="kp-section-title">生活实例</div><ul>
+<li>AI绘画（Midjourney）</li>
+<li>AlphaFold预测蛋白质结构</li>
+<li>自动驾驶汽车</li>
+<li>人形机器人</li>
+</ul></div>
+<div class="kp-section kp-fun-fact">
+<div class="kp-section-title">趣味知识</div>
+<p>AlphaFold预测了超过2亿种蛋白质的结构，这相当于人类过去50年用实验方法解析的蛋白质数量的1000倍！</p>
+</div>
+</div>
+<div class="kp-card" id="人工智能前沿_5">
+<div class="kp-title">5. AI与社会——机遇、挑战与责任</div>
+<div class="kp-content">
+<p>AI技术的快速发展既带来了巨大的机遇，也带来了前所未有的挑战。作为未来的社会公民，我们需要全面理解AI对社会的影响。</p>
+<p>一、AI与经济</p>
+<p>AI正在重塑经济格局：</p>
+<p>1. 产业升级：制造业、农业、服务业都在引入AI提高效率</p>
+<p>2. 新商业模式：AI即服务（AIaaS）、数据驱动的精准营销</p>
+<p>3. 生产力提升：AI自动化让很多工作更高效</p>
+<p>4. 就业结构变化：一些岗位消失，新岗位出现</p>
+<p>- 可能被影响的岗位：重复性高的工作（数据录入、简单客服）</p>
+<p>- 新增的岗位：AI工程师、数据科学家、AI训练师、提示工程师</p>
+<p>二、AI与教育</p>
+<p>AI正在改变教育方式：</p>
+<p>1. 个性化学习：AI根据每个学生的情况定制学习方案</p>
+<p>2. 智能辅导：AI可以24小时解答学生问题</p>
+<p>3. 自动批改：AI帮助教师批改作业，减轻负担</p>
+<p>4. 学习分析：AI分析学习数据，帮助改进教学方法</p>
+<p>但也要注意：</p>
+<p>- 不能用AI代替思考和学习</p>
+<p>- 要培养AI无法替代的能力：创造力、批判性思维、沟通能力、道德判断</p>
+<p>三、AI与法律</p>
+<p>AI带来了新的法律问题：</p>
+<p>1. 知识产权：AI生成的内容版权归谁？</p>
+<p>2. 责任归属：AI出错谁负责？开发者、使用者还是AI？</p>
+<p>3. 数据权利：个人数据如何保护？</p>
+<p>4. AI监管：各国正在制定AI相关法律</p>
+<p>- 欧盟《AI法案》：按风险等级监管AI</p>
+<p>- 中国《生成式人工智能服务管理暂行办法》</p>
+<p>- 美国AI行政命令</p>
+<p>四、AI与公平</p>
+<p>AI可能加剧或缓解社会不平等：</p>
+<p>- 数字鸿沟：能使用AI的人和不能使用AI的人差距可能拉大</p>
+<p>- 算法歧视：AI可能在招聘、贷款、司法中产生歧视</p>
+<p>- AI普惠：让更多人受益于AI技术是重要目标</p>
+<p>五、AI安全</p>
+<p>1. 技术安全：防止AI被恶意使用</p>
+<p>- 对抗攻击：故意输入欺骗性数据</p>
+<p>- 数据投毒：污染训练数据</p>
+<p>- 模型窃取：盗取AI模型</p>
+<p>2. 存在性风险：超级智能AI可能带来的长期风险</p>
+<p>- AI对齐问题：如何确保AI的目标与人类一致</p>
+<p>- 价值观念：AI应该遵循什么样的价值观</p>
+<p>六、负责任的AI</p>
+<p>发展AI应遵循的原则：</p>
+<p>1. 透明性：AI的决策过程应该可解释</p>
+<p>2. 公平性：AI不应歧视任何群体</p>
+<p>3. 隐私保护：尊重和保护个人数据</p>
+<p>4. 安全性：AI系统应该安全可靠</p>
+<p>5. 问责性：AI的使用应有明确的责任归属</p>
+<p>6. 人类主导：AI应服务于人类，人类保持最终决策权</p>
+<p>作为高中生，我们应该：</p>
+<p>- 积极学习AI知识，理解其原理和影响</p>
+<p>- 培养批判性思维，不盲目信任AI</p>
+<p>- 关注AI伦理，负责任地使用AI</p>
+<p>- 思考自己的角色：如何为AI时代做好准备</p>
+<p>AI时代的到来不可逆转，关键是我们要以负责任的态度迎接它，让AI成为推动人类进步的工具，而不是威胁。</p>
+</div>
+<div class="kp-section kp-key-points">
+<div class="kp-section-title">关键要点</div><ul>
+<li>AI重塑经济、教育、法律等多个领域</li>
+<li>AI带来就业结构变化和公平性挑战</li>
+<li>AI安全包括技术安全和存在性风险</li>
+<li>发展AI应遵循透明、公平、安全、问责等原则</li>
+</ul></div>
+<div class="kp-section kp-examples">
+<div class="kp-section-title">生活实例</div><ul>
+<li>AI个性化教育</li>
+<li>AI版权争议</li>
+<li>欧盟AI法案</li>
+<li>算法歧视案例</li>
+</ul></div>
+<div class="kp-section kp-fun-fact">
+<div class="kp-section-title">趣味知识</div>
+<p>目前全球有超过50个国家制定了AI发展战略，AI治理已成为国际议题！</p>
+</div>
+</div>
+<h2 class="subject-title">编程进阶</h2>
+<div class="kp-card" id="编程进阶_1">
+<div class="kp-title">1. 面向对象编程（OOP）</div>
+<div class="kp-content">
+<p>面向对象编程（Object-Oriented Programming，OOP）是一种重要的编程范式，它将数据和处理数据的方法组织成"对象"。</p>
+<p>一、类与对象</p>
+<p>类是对象的"蓝图"或"模板"，对象是类的"实例"。</p>
+<pre><code># 定义一个类
+class Student:
+    # 初始化方法（构造函数）
+    def __init__(self, name, age, grade):
+        self.name = name      # 实例属性
+        self.age = age
+        self.grade = grade
+        self.scores = []      # 默认空列表
+
+    # 实例方法
+    def add_score(self, subject, score):
+        self.scores.append((subject, score))
+
+    def get_average(self):
+        if not self.scores:
+            return 0
+        total = sum(score for _, score in self.scores)
+        return total / len(self.scores)
+
+    def __str__(self):
+        return f"{self.name}，{self.age}岁，{self.grade}"
+
+# 创建对象
+stu1 = Student("小明", 16, "高一")
+stu1.add_score("数学", 90)
+stu1.add_score("英语", 85)
+print(stu1)                    # 小明，16岁，高一
+print(stu1.get_average())      # 87.5</code></pre>
+<p>二、OOP的四大特性</p>
+<p>1. 封装</p>
+<p>将数据和操作数据的方法打包在一起，隐藏内部实现细节。</p>
+<pre><code>class BankAccount:
+    def __init__(self, owner, balance=0):
+        self.owner = owner
+        self.__balance = balance    # 私有属性（双下划线开头）
+
+    def deposit(self, amount):
+        if amount &gt; 0:
+            self.__balance += amount
+            return True
+        return False
+
+    def withdraw(self, amount):
+        if 0 &lt; amount &lt;= self.__balance:
+            self.__balance -= amount
+            return True
+        return False
+
+    def get_balance(self):
+        return self.__balance</code></pre>
+<p>__balance是私有属性，外部不能直接访问，只能通过方法操作，这保护了数据的安全。</p>
+<p>2. 继承</p>
+<p>子类可以继承父类的属性和方法，还可以添加或修改。</p>
+<pre><code>class Animal:
+    def __init__(self, name):
+        self.name = name
+
+    def speak(self):
+        pass
+
+    def eat(self):
+        print(f"{self.name}在吃东西")
+
+class Dog(Animal):       # Dog继承Animal
+    def speak(self):
+        print(f"{self.name}说：汪汪！")
+
+class Cat(Animal):       # Cat继承Animal
+    def speak(self):
+        print(f"{self.name}说：喵喵！")
+
+dog = Dog("旺财")
+dog.speak()    # 旺财说：汪汪！
+dog.eat()      # 旺财在吃东西（继承自Animal）</code></pre>
+<p>3. 多态</p>
+<p>不同类型的对象可以用相同的方式调用方法。</p>
+<pre><code>def make_sound(animal):
+    animal.speak()    # 不关心是什么动物，都能speak
+
+make_sound(Dog("旺财"))   # 旺财说：汪汪！
+make_sound(Cat("咪咪"))   # 咪咪说：喵喵！</code></pre>
+<p>4. 抽象</p>
+<p>定义抽象的接口，具体实现由子类完成。</p>
+<pre><code>from abc import ABC, abstractmethod
+
+class Shape(ABC):
+    @abstractmethod
+    def area(self):
+        pass
+
+    @abstractmethod
+    def perimeter(self):
+        pass
+
+class Rectangle(Shape):
+    def __init__(self, width, height):
+        self.width = width
+        self.height = height
+
+    def area(self):
+        return self.width * self.height
+
+    def perimeter(self):
+        return 2 * (self.width + self.height)
+
+# shape = Shape()  # 报错！抽象类不能实例化
+rect = Rectangle(3, 4)
+print(rect.area())       # 12
+print(rect.perimeter())  # 14</code></pre>
+<p>三、类方法和静态方法</p>
+<pre><code>class MathHelper:
+    pi = 3.14159    # 类属性
+
+    @staticmethod
+    def add(a, b):
+        return a + b
+
+    @classmethod
+    def circle_area(cls, radius):
+        return cls.pi * radius ** 2
+
+print(MathHelper.add(3, 5))          # 8
+print(MathHelper.circle_area(2))     # 12.56636</code></pre>
+<p>OOP是现代软件开发的基础，掌握它能让你的代码更有组织、更易维护、更易扩展。</p>
+</div>
+<div class="kp-section kp-key-points">
+<div class="kp-section-title">关键要点</div><ul>
+<li>类是模板，对象是实例</li>
+<li>OOP四大特性：封装、继承、多态、抽象</li>
+<li>私有属性用双下划线开头</li>
+<li>继承让代码复用，多态让接口统一</li>
+</ul></div>
+<div class="kp-section kp-examples">
+<div class="kp-section-title">生活实例</div><ul>
+<li>Student类管理学生信息</li>
+<li>BankAccount类演示封装</li>
+<li>Animal/Dog/Cat演示继承和多态</li>
+</ul></div>
+<div class="kp-section kp-fun-fact">
+<div class="kp-section-title">趣味知识</div>
+<p>Python中一切皆对象！连整数、字符串、函数都是对象，你可以用type()查看任何对象的类型。</p>
+</div>
+</div>
+<div class="kp-card" id="编程进阶_2">
+<div class="kp-title">2. 数据结构进阶——栈、队列、树、图</div>
+<div class="kp-content">
+<p>数据结构是计算机科学的核心知识，选择合适的数据结构直接影响程序的效率。</p>
+<p>一、栈（Stack）</p>
+<p>栈是一种"后进先出"（LIFO）的数据结构，就像一摞盘子，最后放的最先拿。</p>
+<pre><code>class Stack:
+    def __init__(self):
+        self.items = []
+
+    def push(self, item):
+        self.items.append(item)
+
+    def pop(self):
+        if not self.is_empty():
+            return self.items.pop()
+
+    def peek(self):
+        if not self.is_empty():
+            return self.items[-1]
+
+    def is_empty(self):
+        return len(self.items) == 0
+
+    def size(self):
+        return len(self.items)
+
+# 应用：括号匹配
+def check_brackets(s):
+    stack = Stack()
+    pairs = {')': '(', ']': '[', '}': '{'}
+    for char in s:
+        if char in '([{':
+            stack.push(char)
+        elif char in ')]}':
+            if stack.is_empty() or stack.pop() != pairs[char]:
+                return False
+    return stack.is_empty()
+
+print(check_brackets("(a+b)*[c-d]"))    # True
+print(check_brackets("(a+b]*[c-d)"))     # False</code></pre>
+<p>栈的应用：函数调用、撤销操作、表达式求值、浏览器后退。</p>
+<p>二、队列（Queue）</p>
+<p>队列是"先进先出"（FIFO）的数据结构，就像排队买饭。</p>
+<pre><code>from collections import deque
+
+queue = deque()
+queue.append("任务1")
+queue.append("任务2")
+queue.append("任务3")
+print(queue.popleft())    # 任务1（先入先出）
+print(queue.popleft())    # 任务2</code></pre>
+<p>队列的应用：任务调度、广度优先搜索、消息队列。</p>
+<p>三、树（Tree）</p>
+<p>树是层次结构的数据结构，像倒过来的树。</p>
+<p>二叉树：每个节点最多有两个子节点。</p>
+<pre><code>class TreeNode:
+    def __init__(self, val):
+        self.val = val
+        self.left = None
+        self.right = None
+
+# 构建二叉树
+root = TreeNode(1)
+root.left = TreeNode(2)
+root.right = TreeNode(3)
+root.left.left = TreeNode(4)
+root.left.right = TreeNode(5)
+
+# 前序遍历（根→左→右）
+def preorder(node):
+    if node:
+        print(node.val, end=' ')
+        preorder(node.left)
+        preorder(node.right)
+
+preorder(root)    # 1 2 4 5 3</code></pre>
+<p>二叉搜索树（BST）：左子节点&lt;根&lt;右子节点，搜索效率O(log n)。</p>
+<p>树的应用：文件系统、数据库索引、决策树、语法分析。</p>
+<p>四、图（Graph）</p>
+<p>图由节点（顶点）和边组成，表示事物之间的关系。</p>
+<pre><code># 用字典表示图
+graph = {
+    'A': ['B', 'C'],
+    'B': ['A', 'D', 'E'],
+    'C': ['A', 'F'],
+    'D': ['B'],
+    'E': ['B', 'F'],
+    'F': ['C', 'E']
+}
+
+# 广度优先搜索（BFS）
+from collections import deque
+
+def bfs(graph, start):
+    visited = set()
+    queue = deque([start])
+    result = []
+
+    while queue:
+        node = queue.popleft()
+        if node not in visited:
+            visited.add(node)
+            result.append(node)
+            for neighbor in graph[node]:
+                if neighbor not in visited:
+                    queue.append(neighbor)
+    return result
+
+print(bfs(graph, 'A'))    # ['A', 'B', 'C', 'D', 'E', 'F']
+
+# 深度优先搜索（DFS）
+def dfs(graph, start, visited=None):
+    if visited is None:
+        visited = set()
+    visited.add(start)
+    result = [start]
+    for neighbor in graph[start]:
+        if neighbor not in visited:
+            result.extend(dfs(graph, neighbor, visited))
+    return result
+
+print(dfs(graph, 'A'))    # ['A', 'B', 'D', 'E', 'F', 'C']</code></pre>
+<p>图的应用：社交网络、地图导航、网络路由、推荐系统。</p>
+<p>五、数据结构选择指南</p>
+<p>| 数据结构 | 特点 | 适用场景 | 时间复杂度 |</p>
+<p>|---------|------|---------|-----------|</p>
+<p>| 数组/列表 | 随机访问快 | 需要按索引访问 | O(1)访问 |</p>
+<p>| 栈 | 后进先出 | 撤销、递归 | O(1)入栈出栈 |</p>
+<p>| 队列 | 先进先出 | 任务调度 | O(1)入队出队 |</p>
+<p>| 哈希表 | 键值对 | 快速查找 | O(1)平均 |</p>
+<p>| 树 | 层次结构 | 搜索、排序 | O(log n) |</p>
+<p>| 图 | 网络关系 | 路径、关系 | 取决于算法 |</p>
+<p>掌握数据结构是算法设计和编程面试的基础，也是写出高效程序的关键。</p>
+</div>
+<div class="kp-section kp-key-points">
+<div class="kp-section-title">关键要点</div><ul>
+<li>栈是后进先出（LIFO），队列是先进先出（FIFO）</li>
+<li>树是层次结构，二叉搜索树搜索效率O(log n)</li>
+<li>图由顶点和边组成，BFS和DFS是基本遍历算法</li>
+<li>选择合适的数据结构提高程序效率</li>
+</ul></div>
+<div class="kp-section kp-examples">
+<div class="kp-section-title">生活实例</div><ul>
+<li>栈用于括号匹配</li>
+<li>队列用于任务调度</li>
+<li>BFS/DFS遍历图</li>
+</ul></div>
+<div class="kp-section kp-fun-fact">
+<div class="kp-section-title">趣味知识</div>
+<p>Google Maps的路线规划就是用图算法在最短的时间内找到最优路线，每天处理数十亿次路线请求！</p>
+</div>
+</div>
+<div class="kp-card" id="编程进阶_3">
+<div class="kp-title">3. 算法设计——递归、分治与动态规划</div>
+<div class="kp-content">
+<p>算法设计是计算机科学的核心技能。好的算法能用更少的资源解决问题。让我们学习三种重要的算法设计思想。</p>
+<p>一、递归</p>
+<p>递归是函数调用自身的编程技巧。递归需要两个要素：</p>
+<p>1. 基准条件：停止递归的条件</p>
+<p>2. 递归条件：将问题分解为更小的子问题</p>
+<pre><code># 阶乘：n! = n * (n-1)!
+def factorial(n):
+    if n &lt;= 1:           # 基准条件
+        return 1
+    return n * factorial(n - 1)    # 递归条件
+
+print(factorial(5))    # 120
+
+# 斐波那契数列：F(n) = F(n-1) + F(n-2)
+def fib(n):
+    if n &lt;= 1:
+        return n
+    return fib(n-1) + fib(n-2)
+
+print(fib(10))    # 55</code></pre>
+<p>递归的执行过程像俄罗斯套娃，一层层打开再合上。但要注意：递归太深会导致栈溢出，而且有些递归效率很低（如上面的fib函数有很多重复计算）。</p>
+<p>二、分治法</p>
+<p>分治法的思想是：将大问题分解为小问题，分别解决后合并结果。</p>
+<p>经典例子：归并排序</p>
+<pre><code>def merge_sort(arr):
+    if len(arr) &lt;= 1:
+        return arr
+
+    # 分解：分成两半
+    mid = len(arr) // 2
+    left = merge_sort(arr[:mid])
+    right = merge_sort(arr[mid:])
+
+    # 合并：将两个有序数组合并
+    return merge(left, right)
+
+def merge(left, right):
+    result = []
+    i = j = 0
+    while i &lt; len(left) and j &lt; len(right):
+        if left[i] &lt;= right[j]:
+            result.append(left[i])
+            i += 1
+        else:
+            result.append(right[j])
+            j += 1
+    result.extend(left[i:])
+    result.extend(right[j:])
+    return result
+
+print(merge_sort([5, 2, 8, 1, 9, 3, 7]))
+# [1, 2, 3, 5, 7, 8, 9]</code></pre>
+<p>归并排序的时间复杂度是O(n log n)，比冒泡排序的O(n²)快很多。</p>
+<p>分治法的步骤：</p>
+<p>1. 分解：将问题分成更小的子问题</p>
+<p>2. 解决：递归解决子问题</p>
+<p>3. 合并：将子问题的解合并成原问题的解</p>
+<p>三、动态规划（DP）</p>
+<p>动态规划通过存储子问题的解来避免重复计算，适合有"重叠子问题"和"最优子结构"的问题。</p>
+<p>改进斐波那契数列（用动态规划）：</p>
+<pre><code># 方法1：记忆化递归（自顶向下）
+def fib_memo(n, memo={}):
+    if n in memo:
+        return memo[n]
+    if n &lt;= 1:
+        return n
+    memo[n] = fib_memo(n-1, memo) + fib_memo(n-2, memo)
+    return memo[n]
+
+print(fib_memo(100))    # 瞬间算出结果
+
+# 方法2：自底向上（迭代）
+def fib_dp(n):
+    if n &lt;= 1:
+        return n
+    dp = [0] * (n + 1)
+    dp[1] = 1
+    for i in range(2, n + 1):
+        dp[i] = dp[i-1] + dp[i-2]
+    return dp[n]
+
+print(fib_dp(100))    # 同样快速</code></pre>
+<p>经典动态规划问题：背包问题</p>
+<pre><code># 0-1背包问题
+# 有n个物品，每个物品有重量和价值，背包容量为W，求能装的最大价值
+def knapsack(weights, values, W):
+    n = len(weights)
+    # dp[i][w]表示前i个物品、容量为w时的最大价值
+    dp = [[0] * (W + 1) for _ in range(n + 1)]
+
+    for i in range(1, n + 1):
+        for w in range(W + 1):
+            if weights[i-1] &lt;= w:
+                dp[i][w] = max(
+                    dp[i-1][w],                          # 不选第i个物品
+                    dp[i-1][w - weights[i-1]] + values[i-1]  # 选第i个物品
+                )
+            else:
+                dp[i][w] = dp[i-1][w]    # 装不下，不选
+
+    return dp[n][W]
+
+weights = [2, 3, 4, 5]
+values = [3, 4, 5, 6]
+W = 8
+print(knapsack(weights, values, W))    # 10（选物品1和3，或物品2和4）</code></pre>
+<p>四、算法设计策略总结</p>
+<p>| 策略 | 核心思想 | 典型问题 |</p>
+<p>|------|---------|---------|</p>
+<p>| 递归 | 函数调用自身 | 阶乘、树的遍历 |</p>
+<p>| 分治 | 分解→解决→合并 | 归并排序、快速排序 |</p>
+<p>| 动态规划 | 存储子问题解 | 背包问题、最长公共子序列 |</p>
+<p>| 贪心 | 每步选最优 | 最小生成树、找零钱 |</p>
+<p>| 回溯 | 试错+撤销 | 八皇后、全排列 |</p>
+<p>算法是编程的灵魂，好的算法可以让程序快上千倍甚至更多。学习算法不仅是为了面试，更是培养解决复杂问题的思维能力。</p>
+</div>
+<div class="kp-section kp-key-points">
+<div class="kp-section-title">关键要点</div><ul>
+<li>递归需要基准条件和递归条件</li>
+<li>分治法：分解→解决→合并</li>
+<li>动态规划用存储避免重复计算</li>
+<li>归并排序时间复杂度O(n log n)</li>
+</ul></div>
+<div class="kp-section kp-examples">
+<div class="kp-section-title">生活实例</div><ul>
+<li>递归计算阶乘</li>
+<li>归并排序</li>
+<li>动态规划解斐波那契</li>
+<li>0-1背包问题</li>
+</ul></div>
+<div class="kp-section kp-fun-fact">
+<div class="kp-section-title">趣味知识</div>
+<p>Netflix的推荐算法用了动态规划的思想，它每天为超过2亿用户推荐个性化的电影和电视剧！</p>
+</div>
+</div>
+<div class="kp-card" id="编程进阶_4">
+<div class="kp-title">4. 项目实践——从想法到实现</div>
+<div class="kp-content">
+<p>学习编程最重要的是实践。让我们通过一个完整的项目，将前面学到的知识综合运用。</p>
+<p>项目：智能学生成绩管理系统</p>
+<p>一、需求分析</p>
+<p>系统需要实现：</p>
+<p>1. 添加学生信息</p>
+<p>2. 录入和修改成绩</p>
+<p>3. 查询学生成绩</p>
+<p>4. 统计分析（平均分、最高分、排名）</p>
+<p>5. 数据持久化（保存到文件）</p>
+<p>6. 友好的命令行界面</p>
+<p>二、设计</p>
+<p>使用面向对象设计：</p>
+<p>- Student类：学生信息</p>
+<p>- GradeSystem类：管理系统</p>
+<p>- 文件存储：JSON格式</p>
+<p>三、实现</p>
+<pre><code>import json
+
+class Student:
+    def __init__(self, student_id, name, class_name):
+        self.student_id = student_id
+        self.name = name
+        self.class_name = class_name
+        self.scores = {}    # {科目: 分数}
+
+    def add_score(self, subject, score):
+        if 0 &lt;= score &lt;= 100:
+            self.scores[subject] = score
+            return True
+        return False
+
+    def get_average(self):
+        if not self.scores:
+            return 0
+        return sum(self.scores.values()) / len(self.scores)
+
+    def to_dict(self):
+        return {
+            'student_id': self.student_id,
+            'name': self.name,
+            'class_name': self.class_name,
+            'scores': self.scores
+        }
+
+    @classmethod
+    def from_dict(cls, data):
+        stu = cls(data['student_id'], data['name'], data['class_name'])
+        stu.scores = data.get('scores', {})
+        return stu
+
+    def __str__(self):
+        avg = self.get_average()
+        return f"[{self.student_id}] {self.name}({self.class_name}) 平均分:{avg:.1f}"
+
+
+class GradeSystem:
+    def __init__(self):
+        self.students = {}    # {student_id: Student}
+
+    def add_student(self, student_id, name, class_name):
+        if student_id not in self.students:
+            self.students[student_id] = Student(student_id, name, class_name)
+            print(f"添加成功：{name}")
+        else:
+            print(f"学号{student_id}已存在")
+
+    def add_score(self, student_id, subject, score):
+        if student_id in self.students:
+            if self.students[student_id].add_score(subject, score):
+                print("成绩录入成功")
+            else:
+                print("成绩必须在0-100之间")
+        else:
+            print(f"学号{student_id}不存在")
+
+    def query_student(self, student_id):
+        if student_id in self.students:
+            stu = self.students[student_id]
+            print(stu)
+            for subject, score in stu.scores.items():
+                print(f"  {subject}: {score}")
+        else:
+            print("学生不存在")
+
+    def rank_by_average(self):
+        ranked = sorted(self.students.values(),
+                        key=lambda s: s.get_average(), reverse=True)
+        print("
+--- 成绩排名 ---")
+        for i, stu in enumerate(ranked, 1):
+            print(f"第{i}名: {stu}")
+
+    def class_statistics(self, class_name):
+        class_students = [s for s in self.students.values()
+                         if s.class_name == class_name]
+        if not class_students:
+            print(f"班级{class_name}不存在")
+            return
+
+        all_scores = []
+        for stu in class_students:
+            all_scores.extend(stu.scores.values())
+
+        if all_scores:
+            print(f"
+--- {class_name}统计 ---")
+            print(f"人数: {len(class_students)}")
+            print(f"最高分: {max(all_scores)}")
+            print(f"最低分: {min(all_scores)}")
+            print(f"平均分: {sum(all_scores)/len(all_scores):.1f}")
+
+    def save_to_file(self, filename="grades.json"):
+        data = [stu.to_dict() for stu in self.students.values()]
+        with open(filename, 'w', encoding='utf-8') as f:
+            json.dump(data, f, ensure_ascii=False, indent=2)
+        print(f"数据已保存到{filename}")
+
+    def load_from_file(self, filename="grades.json"):
+        try:
+            with open(filename, 'r', encoding='utf-8') as f:
+                data = json.load(f)
+            for item in data:
+                stu = Student.from_dict(item)
+                self.students[stu.student_id] = stu
+            print(f"加载了{len(data)}条记录")
+        except FileNotFoundError:
+            print("文件不存在，将创建新数据")
+
+
+# 使用示例
+def main():
+    system = GradeSystem()
+    system.load_from_file()
+
+    while True:
+        print("
+=== 学生成绩管理系统 ===")
+        print("1. 添加学生")
+        print("2. 录入成绩")
+        print("3. 查询学生")
+        print("4. 成绩排名")
+        print("5. 班级统计")
+        print("6. 保存数据")
+        print("0. 退出")
+
+        choice = input("请选择: ")
+        if choice == '1':
+            sid = input("学号: ")
+            name = input("姓名: ")
+            cls = input("班级: ")
+            system.add_student(sid, name, cls)
+        elif choice == '2':
+            sid = input("学号: ")
+            subject = input("科目: ")
+            score = float(input("分数: "))
+            system.add_score(sid, subject, score)
+        elif choice == '3':
+            sid = input("学号: ")
+            system.query_student(sid)
+        elif choice == '4':
+            system.rank_by_average()
+        elif choice == '5':
+            cls = input("班级: ")
+            system.class_statistics(cls)
+        elif choice == '6':
+            system.save_to_file()
+        elif choice == '0':
+            system.save_to_file()
+            print("再见！")
+            break
+
+if __name__ == '__main__':
+    main()</code></pre>
+<p>四、项目总结</p>
+<p>这个项目综合运用了：</p>
+<p>- 面向对象编程：Student和GradeSystem类</p>
+<p>- 数据结构：字典存储学生信息</p>
+<p>- 文件操作：JSON序列化和反序列化</p>
+<p>- 异常处理：文件不存在的处理</p>
+<p>- 算法：排序排名</p>
+<p>- 函数设计：模块化的方法</p>
+<p>五、扩展方向</p>
+<p>1. 添加图形界面（用tkinter或PyQt）</p>
+<p>2. 添加数据库支持（用SQLite替代文件）</p>
+<p>3. 添加数据可视化（用matplotlib画成绩图表）</p>
+<p>4. 添加AI功能（用AI预测成绩趋势）</p>
+<p>5. 做成Web应用（用Flask或Django）</p>
+<p>通过完整项目的实践，你能将零散的知识点串联起来，真正掌握编程能力。记住：编程是实践性技能，多写代码、多做项目是进步的唯一途径！</p>
+</div>
+<div class="kp-section kp-key-points">
+<div class="kp-section-title">关键要点</div><ul>
+<li>项目开发流程：需求分析→设计→实现→测试→扩展</li>
+<li>综合运用OOP、数据结构、文件操作、算法等知识</li>
+<li>好的项目应该模块化、可扩展、有异常处理</li>
+</ul></div>
+<div class="kp-section kp-examples">
+<div class="kp-section-title">生活实例</div><ul>
+<li>学生成绩管理系统</li>
+<li>JSON数据持久化</li>
+<li>命令行交互界面</li>
+</ul></div>
+<div class="kp-section kp-fun-fact">
+<div class="kp-section-title">趣味知识</div>
+<p>很多伟大的软件都是从简单的命令行程序开始的，Linus Torvalds最初写Linux时只是一个简单的终端模拟器！</p>
+</div>
+</div>
+
+<footer>
+  <p>K12 AI与编程知识库 | 高中 | 人工智能与编程学习</p>
+  <p>知识点共9个 | 学科2个</p>
+</footer>
+</body>
+</html>

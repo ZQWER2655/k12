@@ -1,0 +1,95 @@
+/* 引入 Inter 无衬线字体（不改动 index.html，字体通过 CSS 引入） */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* Tailwind v4 入口 */
+@import 'tailwindcss';
+
+/* 加载 JS 设计系统令牌（tailwind.config.js 为唯一真源） */
+@config '../tailwind.config.js';
+
+/* ===================== 全局主题变量 ===================== */
+:root {
+  /* 当前学段动态主题色，默认主紫色；由 Layout 按用户学段注入覆盖 */
+  --grade: #6c5ce7;
+  --grade-soft: #f0eeff;
+}
+
+/* ===================== 基础重置（token 驱动） ===================== */
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-surface text-ink font-sans;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  img {
+    max-width: 100%;
+    display: block;
+  }
+
+  /* 无障碍焦点环（跟随学段主题色） */
+  :focus-visible {
+    outline: 2px solid var(--grade, #6c5ce7);
+    outline-offset: 2px;
+  }
+
+  /* 尊重用户的减少动画偏好 */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+/* ===================== 统一设计原语（全部用 @apply 引用设计令牌） ===================== */
+@layer components {
+  /* 卡片基座：白底 + 14px 圆角 + 柔和阴影 + 细边框 */
+  .card-base {
+    @apply bg-white rounded-lg shadow-soft border border-line;
+  }
+
+  /* 按钮基座：固定 44px 高、14px 圆角、居中、0.2s 过渡 */
+  .btn-base {
+    @apply inline-flex h-11 items-center justify-center rounded-lg text-15 transition-all duration-200;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  /* 页面容器：最大宽 1400px，左右 2rem 自动留白居中 */
+  .page-container {
+    @apply mx-auto w-full max-w-page px-8;
+  }
+}
+
+/* ===================== 轻量化滚动条（不喧宾夺主） ===================== */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background-color: #e5e7eb;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-track {
+  background-color: transparent;
+}
