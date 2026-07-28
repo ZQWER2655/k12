@@ -1,0 +1,54 @@
+K12 AI 教学助手 —— 队友运行说明（必读）
+================================================
+
+一、环境要求
+  - Python 3.10+（建议 3.11/3.12）
+  - Node.js 18+（建议 20+）
+  - 联通元景大模型 API Key（YUANJING_API_KEY），没有则 AI 相关功能不可用
+
+二、快速启动（推荐，一步到位）
+  1. 解压后进入 k12 目录
+  2. 复制并填写后端密钥：
+       cp backend/.env.example backend/.env
+     然后编辑 backend/.env，把 YUANJING_API_KEY 改成你自己的有效密钥
+     （不填也能启动，但 AI 对话/出题/绘本等功能会不可用）
+  3. 一键启动前后端：
+       python launcher.py
+     —— 启动器会自动检测并在缺少前端依赖时执行 npm install，
+        后端跑在 http://localhost:8000，前端跑在 http://localhost:5173
+  4. 浏览器打开 http://localhost:5173
+     体验账号：student1 / 123456（也可在页面注册）
+
+三、手动分步启动（备用）
+  后端：
+    cd backend
+    python -m venv venv
+    venv\Scripts\activate        （Windows）
+    # source venv/bin/activate   （Mac / Linux）
+    pip install -r requirements.txt
+    # 如安装慢可加国内镜像：-i https://pypi.tuna.tsinghua.edu.cn/simple
+    uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+  前端（另开一个终端）：
+    cd frontend
+    npm install
+    npm run dev
+  停止：python launcher.py stop
+
+四、端口与冲突
+  - 启动器启动前会先释放 8000 / 5173 / 5177 端口，
+    所以同一台机器同一时间只能跑一个实例。
+  - 如需同时跑多个，请自行修改 launcher.py 里的端口。
+
+五、知识库（RAG 检索）说明
+  - 知识库向量索引在 backend/chroma_db（已随包提供）。
+  - 启用检索需满足：① 运行环境能正常加载 chromadb（部分机器
+    的 Windows 应用控制策略会拦截 grpc 的 DLL，导致向量库不可用）；
+    ② backend/.env 配置了有效的 YUANJING_API_KEY。
+  - 上述条件不满足时，应用会自动降级，除知识库检索外的功能均正常。
+    如需重新构建索引，运行 backend 下的导入/建索引脚本即可。
+
+六、常见问题
+  - 前端首次启动报 safe-delete / 批量删除相关错误：
+    删除 frontend/node_modules/.vite 缓存目录后重试（让 Vite 重新构建）。
+  - 登录/接口 401：检查 backend/.env 里的 YUANJING_API_KEY 是否有效。
+  - 更详细的部署与架构说明见同目录：运行指南.md、队友部署说明.md、README.md

@@ -1,0 +1,15 @@
+LOGIN token_len=120
+[CHAT_SSE] HTTP 422
+{"detail":[{"type":"missing","loc":["body","message"],"msg":"Field required","input":{"content":"什么是人工智能？用一句话给小学生解释","grade_level":"primary_high","conversation_id":"audit_test"}},{"type":"int_parsing","loc":["body","conversation_id"],"msg":"Input should be a valid integer, unable to parse string as an integer","input":"audit_test"}]}
+
+[STORYBOOK_GEN] HTTP 200
+{"keys":["success","storybook"],"page_count":0,"imgInfo":"no_pages_field"}
+
+[QUIZ_TOPICS] HTTP 200
+{"count":7,"sample":{"id":"imported-bank","name":"我的题库","description":"来自你导入题库的真实题目（共 16 题）","unlock_stars":0,"completed":false,"unlocked":true,"best_stars":0,"levels":4}}
+
+[QUIZ_GENERATE] HTTP 200
+{"id":"1f2bad39-ba69-46c9-ac8d-e57bbd289347","qcount":5,"sample_q":{"id":"e293dd37-57c6-4178-b158-3576747da2be","type":"choice","content":"以下哪个不是AI的常见应用？","options":["自动驾驶汽车","AI辅助医疗诊断","用铅笔写字","智能推荐系统"],"correct_answer":["C"],"explanation":"用铅笔写字不需要AI，其他三个都是AI的常见应用。","score":10,"order":1}}
+
+[QUIZ_SUBMIT] HTTP 200
+{"keys":["quiz_id","score","total_score","stars","correct_count","total_count","combo","max_combo","is_passed","points_earned","results"],"score":40,"correct":4,"total":5}

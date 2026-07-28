@@ -1,0 +1,18 @@
+LOGIN HTTP token_len=120
+[CODE_RUN] HTTP 200
+{"success":true,"output":"2\n6","error":"","time_used":10,"memory_used":0}
+
+[CODE_SUBMIT] HTTP 200
+{"success":false,"total_cases":1,"passed_cases":0,"failed_cases":1,"results":[{"case_index":1,"input":"","expected":"y = 1.30x + 0.70","actual":"","passed":false,"hidden":false,"error":""}],"all_passed":false,"encouragement":null}
+
+[GRADE_FILTER] HTTP 200
+{"low_count":40,"low_ids":["hs-1","hs-2","hs-3","hs-4","hs-5","hs-6","hs-7","hs-8","hs-9","hs-10","ms-1","ms-2","ms-3","ms-4","ms-5","ms-6","ms-7","ms-8","ms-9","ms-10","ph-1","ph-2","ph-3","ph-4","ph-5","ph-6","ph-7","ph-8","ph-9","ph-10","pl-1","pl-2","pl-3","pl-4","pl-5","pl-6","pl-7","pl-8","pl-9","pl-10"],"high_count":40,"high_ids":["hs-1","hs-2","hs-3","hs-4","hs-5","hs-6","hs-7","hs-8","hs-9","hs-10","ms-1","ms-2","ms-3","ms-4","ms-5","ms-6","ms-7","ms-8","ms-9","ms-10","ph-1","ph-2","ph-3","ph-4","ph-5","ph-6","ph-7","ph-8","ph-9","ph-10","pl-1","pl-2","pl-3","pl-4","pl-5","pl-6","pl-7
+
+[CHAT_STREAM] HTTP 404
+{"detail":"Not Found"}
+
+[STORYBOOK_GEN] HTTP 422
+{"detail":[{"type":"missing","loc":["body","topic"],"msg":"Field required","input":{"theme":"小熊过桥","grade_level":"primary_low"}}]}
+
+[QUIZ_LIST] HTTP 404
+{"count":0}

@@ -1,0 +1,212 @@
+[
+  {
+    "id": "ph-1",
+    "title": "打印九九乘法表",
+    "description": "使用嵌套循环打印九九乘法表",
+    "grade_level": "primary_high",
+    "difficulty": 2,
+    "category": "循环",
+    "code_template": "# 使用嵌套循环打印九九乘法表\n# 请自己动手编写代码完成任务",
+    "test_cases": [
+      {
+        "input": "",
+        "expected": "",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "外层循环控制行数",
+      "内层循环控制每行的乘法项",
+      "使用end='\\t'保持对齐"
+    ]
+  },
+  {
+    "id": "ph-2",
+    "title": "计算1到100的和",
+    "description": "使用循环计算1到100所有整数的和",
+    "grade_level": "primary_high",
+    "difficulty": 1,
+    "category": "循环",
+    "code_template": "# 使用循环计算1到100所有整数的和\n# 请自己动手编写代码完成任务",
+    "test_cases": [
+      {
+        "input": "",
+        "expected": "5050",
+        "hidden": false
+      }
+    ],
+    "hints": [
+      "初始化一个变量来存储总和",
+      "使用range(1, 101)遍历1到100",
+      "每次循环将数字加到总和中"
+    ]
+  },
+  {
+    "id": "ph-3",
+    "title": "找出最大数",
+    "description": "从三个数中找出最大的那个",
+    "grade_level": "primary_high",
+    "difficulty": 2,
+    "category": "条件判断",
+    "code_template": "# 从三个数中找出最大的那个\n# 请自己动手编写代码完成任务",
+    "test_cases": [
+      {
+        "input": "",
+        "expected": "25",
+        "hidden": false
+      }
+    ],
+    "hints": [
+      "先假设第一个数是最大的",
+      "依次和其他数比较",
+      "如果更大就更新最大值"
+    ]
+  },
+  {
+    "id": "ph-4",
+    "title": "FizzBuzz游戏",
+    "description": "打印1到20，3的倍数打印Fizz，5的倍数打印Buzz，既是3又是5的倍数打印FizzBuzz",
+    "grade_level": "primary_high",
+    "difficulty": 2,
+    "category": "条件判断",
+    "code_template": "# 打印1到20，3的倍数打印Fizz，5的倍数打印Buzz，既是3又是5的倍数打印FizzBuzz\n# 请自己动手编写代码完成任务",
+    "test_cases": [
+      {
+        "input": "",
+        "expected": "",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "检查顺序很重要，先检查15的倍数",
+      "使用%取模运算符判断是否整除",
+      "range(1, 21)包含1到20"
+    ]
+  },
+  {
+    "id": "ph-5",
+    "title": "小海龟画五角星",
+    "description": "使用turtle库画出一个五角星",
+    "grade_level": "primary_high",
+    "difficulty": 2,
+    "category": "图形",
+    "code_template": "import turtle\n# 使用turtle库画出一个五角星\n# 请自己动手编写代码完成任务",
+    "test_cases": [
+      {
+        "input": "",
+        "expected": "",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "五角星有5个角",
+      "每次转弯角度是144度",
+      "使用begin_fill()和end_fill()填充颜色"
+    ]
+  },
+  {
+    "id": "ph-6",
+    "title": "打印直角三角形",
+    "description": "用星号打印一个直角三角形，共5行：第1行1个星，第2行2个星，依此类推（每行一个换行）",
+    "grade_level": "primary_high",
+    "difficulty": 2,
+    "category": "循环",
+    "code_template": "# 用星号打印一个直角三角形，共5行：第1行1个星，第2行2个星，依此类推（每行一个换行）\n# 请自己动手编写代码完成任务",
+    "test_cases": [
+      {
+        "input": "",
+        "expected": "",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "外层循环控制行数1到5",
+      "每行打印i个星号",
+      "运行成功即可完成本题"
+    ]
+  },
+  {
+    "id": "ph-7",
+    "title": "判断奇偶数",
+    "description": "判断数字8是奇数还是偶数，并打印结果（打印'偶数'或'奇数'）",
+    "grade_level": "primary_high",
+    "difficulty": 1,
+    "category": "条件判断",
+    "code_template": "# 判断数字8是奇数还是偶数，并打印结果（打印'偶数'或'奇数'）\n# 请自己动手编写代码完成任务",
+    "test_cases": [
+      {
+        "input": "",
+        "expected": "偶数",
+        "hidden": false
+      }
+    ],
+    "hints": [
+      "用%2求余数判断是否能被2整除",
+      "余数为0是偶数",
+      "否则是奇数"
+    ]
+  },
+  {
+    "id": "ph-8",
+    "title": "计算阶乘",
+    "description": "计算5的阶乘（5! = 5×4×3×2×1）并打印结果",
+    "grade_level": "primary_high",
+    "difficulty": 2,
+    "category": "循环",
+    "code_template": "# 计算5的阶乘（5! = 5×4×3×2×1）并打印结果\n# 请自己动手编写代码完成任务",
+    "test_cases": [
+      {
+        "input": "",
+        "expected": "120",
+        "hidden": false
+      }
+    ],
+    "hints": [
+      "阶乘是1到n的所有整数连乘",
+      "从1乘到5",
+      "用*=累乘"
+    ]
+  },
+  {
+    "id": "ph-9",
+    "title": "打印数字1到10",
+    "description": "使用循环打印数字1到10，每行一个数字",
+    "grade_level": "primary_high",
+    "difficulty": 1,
+    "category": "循环",
+    "code_template": "# 使用循环打印数字1到10，每行一个数字\n# 请自己动手编写代码完成任务",
+    "test_cases": [
+      {
+        "input": "",
+        "expected": "",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "range(1, 11)生成1到10",
+      "循环里直接打印i",
+      "运行成功即可完成本题"
+    ]
+  },
+  {
+    "id": "ph-10",
+    "title": "小海龟画六边形",
+    "description": "使用turtle库画一个正六边形（每条边长100，每个外转角60度）",
+    "grade_level": "primary_high",
+    "difficulty": 2,
+    "category": "图形",
+    "code_template": "import turtle\n# 使用turtle库画一个正六边形（每条边长100，每个外转角60度）\n# 请自己动手编写代码完成任务",
+    "test_cases": [
+      {
+        "input": "",
+        "expected": "",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "六边形有6条相等的边",
+      "每个外角是60度",
+      "运行成功即可完成本题"
+    ]
+  }
+]

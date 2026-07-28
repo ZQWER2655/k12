@@ -1,0 +1,212 @@
+[
+  {
+    "id": "hs-1",
+    "title": "实现线性回归",
+    "description": "使用最小二乘法实现简单的线性回归",
+    "grade_level": "high_school",
+    "difficulty": 4,
+    "category": "机器学习",
+    "code_template": "def linear_regression(x, y):\n    # 在这里实现你的代码\n    pass\n\nx = [1, 2, 3, 4, 5]\ny = [2, 3, 5, 6, 7]\nslope, intercept = linear_regression(x, y)\nprint(f'y = {slope:.2f}x + {intercept:.2f}')",
+    "test_cases": [
+      {
+        "input": "",
+        "expected": "y = 1.30x + 0.70",
+        "hidden": false
+      }
+    ],
+    "hints": [
+      "线性回归公式：y = mx + b",
+      "斜率m = (nΣxy - ΣxΣy) / (nΣx² - (Σx)²)",
+      "截距b = (Σy - mΣx) / n"
+    ]
+  },
+  {
+    "id": "hs-2",
+    "title": "实现二分查找",
+    "description": "使用二分查找算法在有序列表中查找目标值",
+    "grade_level": "high_school",
+    "difficulty": 3,
+    "category": "算法",
+    "code_template": "def binary_search(arr, target):\n    # 在这里实现你的代码\n    pass\n\nnums = [1, 3, 5, 7, 9, 11, 13, 15]\nprint(binary_search(nums, 7))",
+    "test_cases": [
+      {
+        "input": "",
+        "expected": "3",
+        "hidden": false
+      }
+    ],
+    "hints": [
+      "二分查找要求列表必须有序",
+      "每次将搜索范围缩小一半",
+      "使用左右指针来限定搜索范围"
+    ]
+  },
+  {
+    "id": "hs-3",
+    "title": "实现快速排序",
+    "description": "使用快速排序算法对列表进行排序",
+    "grade_level": "high_school",
+    "difficulty": 4,
+    "category": "算法",
+    "code_template": "def quick_sort(arr):\n    # 在这里实现你的代码\n    pass\n\nnums = [64, 34, 25, 12, 22, 11, 90]\nprint(quick_sort(nums))",
+    "test_cases": [
+      {
+        "input": "",
+        "expected": "[11, 12, 22, 25, 34, 64, 90]",
+        "hidden": false
+      }
+    ],
+    "hints": [
+      "快速排序采用分治策略",
+      "选择一个基准元素pivot",
+      "将小于、等于、大于pivot的元素分开"
+    ]
+  },
+  {
+    "id": "hs-4",
+    "title": "实现栈数据结构",
+    "description": "使用列表实现栈的基本操作：push、pop、peek",
+    "grade_level": "high_school",
+    "difficulty": 2,
+    "category": "数据结构",
+    "code_template": "class Stack:\n    def __init__(self):\n        # 在这里实现你的代码\n        pass\n    def push(self, item):\n        # 在这里实现你的代码\n        pass\n    def pop(self):\n        # 在这里实现你的代码\n        pass\n    def peek(self):\n        # 在这里实现你的代码\n        pass\n    def is_empty(self):\n        # 在这里实现你的代码\n        pass\n    def size(self):\n        # 在这里实现你的代码\n        pass\n\nstack = Stack()\nstack.push(1)\nstack.push(2)\nstack.push(3)\nprint(stack.pop())\nprint(stack.peek())",
+    "test_cases": [
+      {
+        "input": "",
+        "expected": "3\n2",
+        "hidden": false
+      }
+    ],
+    "hints": [
+      "栈是后进先出(LIFO)的数据结构",
+      "push添加到末尾，pop从末尾取出",
+      "peek查看末尾元素但不移除"
+    ]
+  },
+  {
+    "id": "hs-5",
+    "title": "实现队列数据结构",
+    "description": "使用列表实现队列的基本操作：enqueue、dequeue、front",
+    "grade_level": "high_school",
+    "difficulty": 2,
+    "category": "数据结构",
+    "code_template": "class Queue:\n    def __init__(self):\n        # 在这里实现你的代码\n        pass\n    def enqueue(self, item):\n        # 在这里实现你的代码\n        pass\n    def dequeue(self):\n        # 在这里实现你的代码\n        pass\n    def front(self):\n        # 在这里实现你的代码\n        pass\n    def is_empty(self):\n        # 在这里实现你的代码\n        pass\n    def size(self):\n        # 在这里实现你的代码\n        pass\n\nqueue = Queue()\nqueue.enqueue(1)\nqueue.enqueue(2)\nqueue.enqueue(3)\nprint(queue.dequeue())\nprint(queue.front())",
+    "test_cases": [
+      {
+        "input": "",
+        "expected": "1\n2",
+        "hidden": false
+      }
+    ],
+    "hints": [
+      "队列是先进先出(FIFO)的数据结构",
+      "enqueue添加到末尾，dequeue从开头取出",
+      "front查看开头元素但不移除"
+    ]
+  },
+  {
+    "id": "hs-6",
+    "title": "实现归并排序",
+    "description": "使用归并排序算法对列表进行升序排序",
+    "grade_level": "high_school",
+    "difficulty": 4,
+    "category": "算法",
+    "code_template": "def merge_sort(arr):\n    # 在这里实现你的代码\n    pass\n\nnums = [64, 34, 25, 12, 22, 11, 90]\nprint(merge_sort(nums))",
+    "test_cases": [
+      {
+        "input": "",
+        "expected": "[11, 12, 22, 25, 34, 64, 90]",
+        "hidden": false
+      }
+    ],
+    "hints": [
+      "归并排序采用分治：先不断拆分成两半",
+      "分别排序后再合并两个有序列表",
+      "用双指针比较合并"
+    ]
+  },
+  {
+    "id": "hs-7",
+    "title": "汉诺塔问题",
+    "description": "使用递归解决汉诺塔问题，打印把3个盘子从A柱移到C柱的完整步骤",
+    "grade_level": "high_school",
+    "difficulty": 4,
+    "category": "递归",
+    "code_template": "def hanoi(n, source, target, auxiliary):\n    # 在这里实现你的代码\n    pass\n\nhanoi(3, 'A', 'C', 'B')",
+    "test_cases": [
+      {
+        "input": "",
+        "expected": "",
+        "hidden": true
+      }
+    ],
+    "hints": [
+      "先把上面n-1个盘子借助目标柱移到辅助柱",
+      "再把最大的盘子移到目标柱",
+      "最后递归把剩下的移到目标柱"
+    ]
+  },
+  {
+    "id": "hs-8",
+    "title": "欧几里得算法求最大公约数",
+    "description": "编写函数用辗转相除法求两个数的最大公约数，求gcd(48, 36)",
+    "grade_level": "high_school",
+    "difficulty": 2,
+    "category": "函数",
+    "code_template": "def gcd(a, b):\n    # 在这里实现你的代码\n    pass\n\nprint(gcd(48, 36))",
+    "test_cases": [
+      {
+        "input": "",
+        "expected": "12",
+        "hidden": false
+      }
+    ],
+    "hints": [
+      "辗转相除法：用较大数对较小数取余",
+      "余数不为0就继续用除数和余数相除",
+      "最后的非零余数就是最大公约数"
+    ]
+  },
+  {
+    "id": "hs-9",
+    "title": "词频统计",
+    "description": "编写函数统计列表中每个元素出现的次数并返回字典，统计['apple','banana','apple','orange','banana','apple']",
+    "grade_level": "high_school",
+    "difficulty": 2,
+    "category": "数据结构",
+    "code_template": "def count_freq(items):\n    # 在这里实现你的代码\n    pass\n\nprint(count_freq(['apple', 'banana', 'apple', 'orange', 'banana', 'apple']))",
+    "test_cases": [
+      {
+        "input": "",
+        "expected": "{'apple': 3, 'banana': 2, 'orange': 1}",
+        "hidden": false
+      }
+    ],
+    "hints": [
+      "用字典保存元素到出现次数的映射",
+      "用get(key, 0)获取当前计数，没有就返回0",
+      "统计到后记得加1"
+    ]
+  },
+  {
+    "id": "hs-10",
+    "title": "实现插入排序",
+    "description": "使用插入排序算法对列表进行升序排序",
+    "grade_level": "high_school",
+    "difficulty": 3,
+    "category": "算法",
+    "code_template": "def insertion_sort(arr):\n    # 在这里实现你的代码\n    pass\n\nnums = [64, 34, 25, 12, 22, 11, 90]\nprint(insertion_sort(nums))",
+    "test_cases": [
+      {
+        "input": "",
+        "expected": "[11, 12, 22, 25, 34, 64, 90]",
+        "hidden": false
+      }
+    ],
+    "hints": [
+      "插入排序像整理扑克牌",
+      "把当前元素插入到前面已排序部分的正确位置",
+      "从后往前比较并把更大的元素后移"
+    ]
+  }
+]

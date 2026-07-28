@@ -1,0 +1,230 @@
+/* 引入 Inter 无衬线字体（不改动 index.html，字体通过 CSS 引入） */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* Tailwind v4 入口 */
+@import 'tailwindcss';
+
+/* 加载 JS 设计系统令牌（tailwind.config.js 为唯一真源） */
+@config '../tailwind.config.js';
+
+/* ===================== 全局主题变量 ===================== */
+:root {
+  /* 当前学段动态主题色，默认主紫色；由 Layout 按用户学段注入覆盖 */
+  --grade: #6c5ce7;
+  --grade-soft: #f0eeff;
+
+  /* 语义化设计令牌：桥接 Tailwind 主题色（--color-*），带硬编码兜底，
+     供 SVG / 图表等非 Tailwind 组件直接引用，避免 var() 解析失败导致线条不可见 */
+  --ink: var(--color-ink, #333333);
+  --ink-sub: var(--color-ink-sub, #666666);
+  --line: var(--color-line, #e5e7eb);
+}
+
+/* ===================== 基础重置（token 驱动） ===================== */
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-surface text-ink font-sans;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  img {
+    max-width: 100%;
+    display: block;
+  }
+
+  /* 无障碍焦点环（跟随学段主题色） */
+  :focus-visible {
+    outline: 2px solid var(--grade, #6c5ce7);
+    outline-offset: 2px;
+  }
+
+  /* 尊重用户的减少动画偏好 */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+/* ===================== 统一设计原语（全部用 @apply 引用设计令牌） ===================== */
+@layer components {
+  /* 卡片基座：白底 + 14px 圆角 + 柔和阴影 + 细边框 */
+  .card-base {
+    @apply bg-white rounded-lg shadow-soft border border-line;
+  }
+
+  /* 按钮基座：固定 44px 高、14px 圆角、居中、0.2s 过渡 */
+  .btn-base {
+    @apply inline-flex h-11 items-center justify-center rounded-lg text-15 transition-all duration-200;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  /* 页面容器：最大宽 1400px，左右 2rem 自动留白居中 */
+  .page-container {
+    @apply mx-auto w-full max-w-page px-8;
+  }
+}
+
+/* ===================== 轻量化滚动条（不喧宾夺主） ===================== */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background-color: #e5e7eb;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-track {
+  background-color: transparent;
+}
+
+/* ===================== AI 消息 Markdown 渲染样式 ===================== */
+/* 确保流式输出和最终输出都有正确的段落间距和格式 */
+.ai-markdown {
+  line-height: 1.75;
+  white-space: pre-wrap;      /* 保留换行符，识别 \n 自动换行 */
+  word-break: break-all;      /* 长英文/代码自动截断，不横向溢出 */
+}
+
+/* 流式输出时的 Markdown 样式：确保实时排版不挤在一起 */
+.streaming-markdown {
+  white-space: pre-wrap;      /* 保留换行符，识别 \n 自动换行 */
+  word-break: break-all;      /* 长英文/代码自动截断，不横向溢出 */
+  line-height: 1.7;           /* 行高拉开，不会挤在一起 */
+}
+/* 流式阶段代码块未闭合时也能正常显示 */
+.streaming-markdown pre {
+  white-space: pre-wrap;
+  word-break: break-all;
+  background: #f3f4f6;
+  border-radius: 0.5rem;
+  padding: 0.75em 1em;
+  margin: 0.5em 0;
+  font-size: 0.875em;
+  overflow-x: auto;
+}
+.ai-markdown > p {
+  margin: 0 0 0.85em 0;
+}
+.ai-markdown > p:last-child {
+  margin-bottom: 0;
+}
+.ai-markdown > p:first-child {
+  margin-top: 0;
+}
+.ai-markdown h1,
+.ai-markdown h2,
+.ai-markdown h3,
+.ai-markdown h4 {
+  font-weight: 600;
+  margin: 1.1em 0 0.55em 0;
+  line-height: 1.4;
+}
+/* 长消息折叠：收起时限制高度 + 底部渐变遮罩，引导「展开全文」 */
+.ai-markdown.plan-collapsed {
+  position: relative;
+  max-height: 18em;
+  overflow: hidden;
+}
+.ai-markdown.plan-collapsed::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3.5em;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #ffffff);
+  pointer-events: none;
+}
+.ai-markdown h1 { font-size: 1.25em; }
+.ai-markdown h2 { font-size: 1.15em; }
+.ai-markdown h3 { font-size: 1.05em; }
+.ai-markdown ul,
+.ai-markdown ol {
+  margin: 0.4em 0;
+  padding-left: 1.5em;
+}
+.ai-markdown li {
+  margin: 0.2em 0;
+}
+.ai-markdown blockquote {
+  border-left: 3px solid var(--grade, #6c5ce7);
+  margin: 0.5em 0;
+  padding: 0.2em 0.8em;
+  color: #6b7280;
+  background: rgba(108, 92, 231, 0.04);
+  border-radius: 0 4px 4px 0;
+}
+.ai-markdown table {
+  border-collapse: collapse;
+  margin: 0.5em 0;
+  width: 100%;
+  font-size: 0.9em;
+}
+.ai-markdown th,
+.ai-markdown td {
+  border: 1px solid #e5e7eb;
+  padding: 0.4em 0.6em;
+  text-align: left;
+}
+.ai-markdown th {
+  background: #f9fafb;
+  font-weight: 600;
+}
+.ai-markdown strong {
+  font-weight: 600;
+}
+.ai-markdown em {
+  font-style: italic;
+}
+.ai-markdown a {
+  color: var(--grade, #6c5ce7);
+  text-decoration: underline;
+}
+.ai-markdown hr {
+  border: none;
+  border-top: 1px solid #e5e7eb;
+  margin: 0.8em 0;
+}
+/* 拼音标注样式（ruby） */
+.ai-markdown ruby {
+  ruby-position: over;
+}
+.ai-markdown rt {
+  font-size: 0.55em;
+  color: #9ca3af;
+  font-weight: 400;
+  line-height: 1;
+}
+/* 低年级放大字体 */
+.ai-markdown.grade-primary-low {
+  font-size: 1.15rem;
+  line-height: 2;
+}
+.ai-markdown.grade-primary-high {
+  font-size: 1.05rem;
+  line-height: 1.85;
+}
+

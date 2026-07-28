@@ -1,0 +1,33 @@
+# 依赖与构建产物（容器内重新安装 / 重新构建，无需带入）
+node_modules
+dist
+coverage
+
+# 版本控制与编辑器
+.git
+.gitignore
+.vscode
+.idea
+*.swp
+
+# 日志与临时文件
+*.log
+npm-debug.log*
+.DS_Store
+
+# 本地环境变量（禁止打入镜像；运行时通过 -e 或编排文件注入）
+.env
+.env.local
+.env.*.local
+
+# 截图 / 验收 / QA 脚本产物（非发布内容）
+acceptance-shots
+shots
+screenshots
+scripts/acceptance.mjs
+scripts/take-screenshots.js
+scripts/screenshot_all.py
+scripts/shoot.mjs
+
+# 说明文档（可选，不进入构建上下文以减少噪声）
+README.md

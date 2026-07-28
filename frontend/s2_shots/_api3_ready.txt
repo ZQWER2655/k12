@@ -1,0 +1,59 @@
+LOGIN token_len=120
+[CHAT_SSE cid=11] HTTP 200
+data: 人工智能
+
+data: 就像
+
+data: 会
+
+data: 学习的
+
+data: 电脑
+
+data: 大脑
+
+data:  
+
+data: 🤖
+
+data: ，
+
+data: 它
+
+data: 通过
+
+data: 观察
+
+data: 和
+
+data: 练习
+
+data: 变得越来越
+
+data: 聪明
+
+data: ，
+
+data: 就像
+
+data: 你
+
+data: 学
+
+data: 骑
+
+data: 自行车
+
+data: 一样
+
+data: ！
+
+data: [DONE]
+
+
+
+[STORYBOOK] HTTP 200
+{"success":true,"sb_keys":["id","title","topic","grade_level","is_shared","created_at","pages"],"title":"小熊过桥","pages":8,"first_page":{"page":"1","text":"小熊要去河对岸的草莓田，一条小河挡住了路。","audio_url":null,"image_url":null,"scene_description":"小熊站在河边，望着前方的小木桥，脸上露出犹豫的表情。"},"raw_tail":"有小鸟飞舞。\"},{\"page\":\"6\",\"text\":\"走到桥中间，风儿吹来，小熊有点晃，但稳稳站住了。\",\"audio_url\":null,\"image_url\":null,\"scene_description\":\"小熊张开双臂保持平衡，风吹动它的毛发，表情专注。\"},{\"page\":\"7\",\"text\":\"终于到了对岸！红红的草莓在阳光下闪闪发亮。\",\"audio_url\":null,\"image_url\":null,\"scene_description\":\"小熊开心地站在草莓田边，田里结满了鲜红的草莓。\"},{\"page\":\"8\",\"text\":\"小熊回头看看小桥，它明白了：勇敢尝试，就能到达美好的地方。\",\"audio_url\":null,\"image_url\":null,\"scene_description\":\"小熊捧着草莓微笑，背景是那座它走过的小木桥和美丽的彩虹。\"}]}}"}
+
+[LEARN_PATH_GRADE] HTTP 200
+{"a_keys":["path","total_nodes","completed_count","available_count","progress_percentage","grade_level","grade_limit","target_topics"],"b_keys":["path","total_nodes","completed_count","available_count","progress_percentage","grade_level","grade_limit","target_topics"],"low":["什么是人工智能","AI的历史与发展","机器学习入门","数据与算法","Python基础"],"high":["什么是人工智能","AI的历史与发展","机器学习入门","数据与算法","Python基础"],"same":true}
